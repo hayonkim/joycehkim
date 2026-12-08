@@ -30,9 +30,11 @@ export default function Home() {
             <section className="work shell" id="work">
                 <div className="work-head">
                     <span className="label">
-                        <B v={{ en: '( Selected work )', ko: '( 주요 작업 )' }} />
+                        <B v={{ en: '( Selected work )', ko: '( 작업 )' }} />
                     </span>
-                    <span className="label mono">{String(projects.length).padStart(2, '0')}</span>
+                    <span className="label">
+                        <B v={{ en: '2025 — 2026', ko: '2025 — 2026' }} />
+                    </span>
                 </div>
 
                 <div className="work-list">

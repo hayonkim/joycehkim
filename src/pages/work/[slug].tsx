@@ -19,7 +19,7 @@ const heroClass = (ratio: Project['coverRatio']) =>
               : '';
 
 export default function CaseStudy({ project, next }: Props) {
-    const plates = project.plates.filter((pl) => pl.src !== project.cover);
+    const plates = project.noHero ? project.plates : project.plates.filter((pl) => pl.src !== project.cover);
 
     return (
         <Layout
@@ -47,11 +47,13 @@ export default function CaseStudy({ project, next }: Props) {
                     </p>
                 </header>
 
-                <div className="case-hero">
-                    <div className={`work-media ${heroClass(project.coverRatio)}`}>
-                        <img src={project.cover} alt={project.coverAlt.en} />
+                {project.noHero ? null : (
+                    <div className="case-hero">
+                        <div className={`work-media ${heroClass(project.coverRatio)}`}>
+                            <img src={project.cover} alt={project.coverAlt.en} />
+                        </div>
                     </div>
-                </div>
+                )}
 
                 <dl className="case-meta">
                     {project.meta.map((m) => (

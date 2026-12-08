@@ -14,13 +14,13 @@ export default function Experience() {
                         <B v={{ en: '( Experience )', ko: '( 경력 )' }} />
                     </p>
                     <h1 className="exp-title">
-                        <B v={{ en: 'What I have made, and when.', ko: '무엇을, 언제 만들었나.' }} />
+                        <B v={{ en: 'What I have made, and when.', ko: '무엇을, 언제 만들었나' }} />
                     </h1>
                     <p className="exp-intro">
                         <B
                             v={{
-                                en: 'Production, archive research, editorial and social — newest first. Percentages are the share of each piece I was responsible for.',
-                                ko: '제작, 아카이브 리서치, 에디토리얼, 소셜 — 최근 순. 퍼센트는 각 작업에서 맡은 몫입니다.'
+                                en: 'Production, archive research, editorial and social, newest first. The percentages are my share of each piece.',
+                                ko: '제작과 아카이브 리서치, 에디토리얼, 소셜. 최근 순입니다. 퍼센트는 제가 맡은 몫입니다.'
                             }}
                         />
                     </p>
@@ -32,7 +32,6 @@ export default function Experience() {
                             <span className="label">
                                 <B v={group.group} />
                             </span>
-                            <span className="label mono">{String(group.entries.length).padStart(2, '0')}</span>
                         </div>
                         {group.entries.map((e) => (
                             <div className="exp-row" key={e.role.en + e.date}>

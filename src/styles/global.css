@@ -483,6 +483,13 @@ html[data-lang='ko'] .alt-line .t-ko {
     background: #fff;
 }
 
+/* a long working document runs past the frame */
+.frame--sheet .work-media img,
+.plate.is-sheet .work-media img {
+    -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+}
+
 .work-cap {
     width: 100%;
     padding-top: 16px;
@@ -594,7 +601,7 @@ html[data-lang='ko'] .alt-line .t-ko {
 
 .case-hero .work-media.is-tall {
     aspect-ratio: 4 / 5;
-    max-width: 620px;
+    max-width: 540px;
 }
 
 .case-hero .work-media.is-video {
@@ -784,6 +791,7 @@ html[data-lang='ko'] .alt-line .t-ko {
     gap: 12px;
     max-width: 1000px;
     width: 100%;
+    margin: 0 auto;
     padding: 14px 0;
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
