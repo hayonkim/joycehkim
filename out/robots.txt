@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joycehayonkim.netlify.app/sitemap.xml
