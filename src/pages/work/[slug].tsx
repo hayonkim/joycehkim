@@ -19,7 +19,6 @@ const heroClass = (ratio: Project['coverRatio']) =>
               : '';
 
 export default function CaseStudy({ project, next }: Props) {
-    const heroPlate = project.plates.find((pl) => pl.src === project.cover);
     const plates = project.plates.filter((pl) => pl.src !== project.cover);
 
     return (
@@ -53,14 +52,6 @@ export default function CaseStudy({ project, next }: Props) {
                         <img src={project.cover} alt={project.coverAlt.en} />
                     </div>
                 </div>
-                {heroPlate?.caption ? (
-                    <div className="plate-cap" style={{ margin: '0 auto' }}>
-                        <span className="plate-num">{project.index}</span>
-                        <p>
-                            <B v={heroPlate.caption} />
-                        </p>
-                    </div>
-                ) : null}
 
                 <dl className="case-meta">
                     {project.meta.map((m) => (
