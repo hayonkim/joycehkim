@@ -1060,17 +1060,17 @@ html[data-lang='ko'] .alt-line .t-ko {
 .strengths {
     margin-top: clamp(56px, 8vw, 112px);
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     border-top: 1px solid var(--line);
 }
 
 .strength {
-    padding: 22px 40px 26px 0;
+    padding: 22px 32px 26px 0;
     border-bottom: 1px solid var(--line);
 }
 
-.strength:nth-child(even) {
-    padding-left: 40px;
+.strength + .strength {
+    padding-left: 32px;
     border-left: 1px solid var(--line);
 }
 
@@ -1100,9 +1100,10 @@ html[data-lang='ko'] .alt-line .t-ko {
     .strength {
         padding: 18px 0 20px;
     }
-    .strength:nth-child(even) {
+    .strength + .strength {
         padding-left: 0;
         border-left: 0;
+        border-top: 1px solid var(--line-soft);
     }
 }
 
