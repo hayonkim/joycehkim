@@ -35,6 +35,7 @@ export default function DynamicIsland() {
     const reduceMotion = useReducedMotion();
     const shellRef = useRef<HTMLDivElement>(null);
     const triggerRef = useRef<HTMLButtonElement>(null);
+    const closeRef = useRef<HTMLButtonElement>(null);
 
     const section = sectionLabel(pathname);
     const isCurrent = (href: string) => {
@@ -51,8 +52,16 @@ export default function DynamicIsland() {
 
     const close = useCallback(() => {
         setOpen(false);
-        triggerRef.current?.focus({ preventScroll: true });
+        /* the compact bar is back on screen after the morph; return focus to it */
+        window.setTimeout(() => triggerRef.current?.focus({ preventScroll: true }), 180);
     }, []);
+
+    /* opening moves focus into the panel, closing hands it back */
+    useEffect(() => {
+        if (!open) return;
+        const t = window.setTimeout(() => closeRef.current?.focus({ preventScroll: true }), 180);
+        return () => window.clearTimeout(t);
+    }, [open]);
 
     useEffect(() => {
         if (!open) return;
@@ -91,121 +100,127 @@ export default function DynamicIsland() {
                 ) : null}
             </AnimatePresence>
             <div className="island-dock">
-            <motion.div
-                ref={shellRef}
-                className="island"
-                data-open={open ? 'true' : 'false'}
-                initial={false}
-                animate={{
-                    width: open ? expandedW : COMPACT_W,
-                    height: open ? 'auto' : 46,
-                    borderRadius: open ? 24 : 23
-                }}
-                transition={reduceMotion ? { duration: 0 } : SPRING}
-            >
-                <AnimatePresence mode="popLayout" initial={false}>
-                    {open ? (
-                        <motion.div
-                            key="panel"
-                            id="island-panel"
-                            className="island-panel"
-                            style={{ width: expandedW }}
-                            initial={reduceMotion ? false : { opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={reduceMotion ? undefined : { opacity: 0 }}
-                            transition={FADE}
-                        >
-                            <div className="ip-head">
-                                <span className="ip-label">
-                                    <B v={{ en: '( Menu )', ko: '( 메뉴 )' }} />
-                                </span>
-                                <button className="ip-close" type="button" onClick={close} aria-label="Close menu">
-                                    <span aria-hidden="true">×</span>
-                                </button>
-                            </div>
-
-                            <nav className="ip-nav" aria-label="Main">
-                                {nav.map((item, i) => (
-                                    <motion.a
-                                        key={item.href}
-                                        href={item.href}
-                                        className="ip-link"
-                                        data-active={isCurrent(item.href) ? 'true' : undefined}
-                                        onClick={() => setOpen(false)}
-                                        initial={reduceMotion ? false : { opacity: 0, y: 6 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        transition={{
-                                            duration: 0.32,
-                                            delay: 0.06 + i * 0.045,
-                                            ease: [0.22, 0.61, 0.36, 1]
-                                        }}
+                <motion.div
+                    ref={shellRef}
+                    className="island"
+                    data-open={open ? 'true' : 'false'}
+                    initial={false}
+                    animate={{
+                        width: open ? expandedW : COMPACT_W,
+                        height: open ? 'auto' : 46,
+                        borderRadius: open ? 24 : 23
+                    }}
+                    transition={reduceMotion ? { duration: 0 } : SPRING}
+                >
+                    <AnimatePresence mode="popLayout" initial={false}>
+                        {open ? (
+                            <motion.div
+                                key="panel"
+                                id="island-panel"
+                                className="island-panel"
+                                style={{ width: expandedW }}
+                                initial={reduceMotion ? false : { opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                exit={reduceMotion ? undefined : { opacity: 0 }}
+                                transition={FADE}
+                            >
+                                <div className="ip-head">
+                                    <span className="ip-label">
+                                        <B v={{ en: '( Menu )', ko: '( 메뉴 )' }} />
+                                    </span>
+                                    <button
+                                        ref={closeRef}
+                                        className="ip-close"
+                                        type="button"
+                                        onClick={close}
+                                        aria-label="Close menu"
                                     >
-                                        <span className="ip-num mono">{String(i + 1).padStart(2, '0')}</span>
-                                        <span className="ip-name">
-                                            <B v={item.label} />
-                                        </span>
-                                        <span className="ip-arrow" aria-hidden="true">
-                                            ↗
-                                        </span>
-                                    </motion.a>
-                                ))}
-                            </nav>
-
-                            <div className="ip-foot">
-                                <div className="ip-links">
-                                    <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
-                                        LinkedIn <span aria-hidden="true">↗</span>
-                                    </a>
-                                    <a href={`mailto:${site.email}`}>{site.email}</a>
+                                        <span aria-hidden="true">×</span>
+                                    </button>
                                 </div>
-                                <LangSwitch />
-                            </div>
-                        </motion.div>
-                    ) : (
-                        <motion.div
-                            key="compact"
-                            className="island-compact"
-                            style={{ width: COMPACT_W }}
-                            initial={reduceMotion ? false : { opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={reduceMotion ? undefined : { opacity: 0 }}
-                            transition={FADE}
-                        >
-                            <button
-                                ref={triggerRef}
-                                type="button"
-                                className="ic-main"
-                                onClick={() => setOpen(true)}
-                                aria-expanded={open}
-                                aria-controls="island-panel"
+
+                                <nav className="ip-nav" aria-label="Main">
+                                    {nav.map((item, i) => (
+                                        <motion.a
+                                            key={item.href}
+                                            href={item.href}
+                                            className="ip-link"
+                                            data-active={isCurrent(item.href) ? 'true' : undefined}
+                                            onClick={() => setOpen(false)}
+                                            initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            transition={{
+                                                duration: 0.32,
+                                                delay: 0.06 + i * 0.045,
+                                                ease: [0.22, 0.61, 0.36, 1]
+                                            }}
+                                        >
+                                            <span className="ip-num mono">{String(i + 1).padStart(2, '0')}</span>
+                                            <span className="ip-name">
+                                                <B v={item.label} />
+                                            </span>
+                                            <span className="ip-arrow" aria-hidden="true">
+                                                ↗
+                                            </span>
+                                        </motion.a>
+                                    ))}
+                                </nav>
+
+                                <div className="ip-foot">
+                                    <div className="ip-links">
+                                        <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
+                                            LinkedIn <span aria-hidden="true">↗</span>
+                                        </a>
+                                        <a href={`mailto:${site.email}`}>{site.email}</a>
+                                    </div>
+                                    <LangSwitch />
+                                </div>
+                            </motion.div>
+                        ) : (
+                            <motion.div
+                                key="compact"
+                                className="island-compact"
+                                style={{ width: COMPACT_W }}
+                                initial={reduceMotion ? false : { opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                exit={reduceMotion ? undefined : { opacity: 0 }}
+                                transition={FADE}
                             >
-                                <span className="ic-dot" aria-hidden="true" />
-                                <span className="ic-name">{site.name}</span>
-                                <span className="ic-sep" aria-hidden="true">
-                                    ·
-                                </span>
-                                <span className="ic-section">
-                                    <B v={section} />
-                                </span>
-                            </button>
-                            <span className="ic-rule" aria-hidden="true" />
-                            <button
-                                type="button"
-                                className="ic-lang"
-                                aria-label="Switch language / 언어 전환"
-                                onClick={toggleLang}
-                            >
-                                {/* CSS shows whichever language is active */}
-                                <span className="t-en">EN</span>
-                                <span className="t-ko" lang="ko">
-                                    KR
-                                </span>
-                            </button>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-            </motion.div>
-        </div>
+                                <button
+                                    ref={triggerRef}
+                                    type="button"
+                                    className="ic-main"
+                                    onClick={() => setOpen(true)}
+                                    aria-expanded={open}
+                                    aria-controls="island-panel"
+                                >
+                                    <span className="ic-dot" aria-hidden="true" />
+                                    <span className="ic-name">{site.name}</span>
+                                    <span className="ic-sep" aria-hidden="true">
+                                        ·
+                                    </span>
+                                    <span className="ic-section">
+                                        <B v={section} />
+                                    </span>
+                                </button>
+                                <span className="ic-rule" aria-hidden="true" />
+                                <button
+                                    type="button"
+                                    className="ic-lang"
+                                    aria-label="Switch language / 언어 전환"
+                                    onClick={toggleLang}
+                                >
+                                    {/* CSS shows whichever language is active */}
+                                    <span className="t-en">EN</span>
+                                    <span className="t-ko" lang="ko">
+                                        KR
+                                    </span>
+                                </button>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+                </motion.div>
+            </div>
         </>
     );
 }
