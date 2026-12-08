@@ -26,10 +26,7 @@ export const hero = {
             'I make content that brings the story from backstage out in front of an audience.',
             '무대 뒤의 이야기를 사람들 앞으로 꺼내는 콘텐츠를 만듭니다.'
         ),
-        bi(
-            'Planning, shooting, editing and subtitles — all one person.',
-            '기획부터 촬영, 편집, 자막까지 혼자 합니다.'
-        )
+        bi('Planning, shooting, editing and subtitles — all one person.', '기획부터 촬영, 편집, 자막까지 혼자 합니다.')
     ],
     label: bi('( Seoul · New York · Korean · English )', '( 서울 · 뉴욕 · 한국어 · 영어 )')
 };
@@ -46,7 +43,10 @@ export const strengths = [
     },
     {
         title: bi('Official channels', '공식 채널 감각'),
-        line: bi('A year on the department TikTok · published by the National Theater', '학과 공식 틱톡 1년 · 국립극장 공식 홈페이지 게재'),
+        line: bi(
+            'A year on the department TikTok · published by the National Theater',
+            '학과 공식 틱톡 1년 · 국립극장 공식 홈페이지 게재'
+        ),
         detail: bi(
             'A year of short-form for Tisch Drama’s official TikTok as “Arts Rep Joyce”, and two films published on the National Theater of Korea’s website.',
             '〈Life After 9–5: Studio Day〉로 1년 동안 학과 공식 틱톡에 올렸고, 국립극장 공식 홈페이지에 영상 두 편이 실렸습니다.'
@@ -187,7 +187,10 @@ export const projects: Project[] = [
                     'A performer lit by overlapping projections on a scrim, archive footage spilling across the fabric',
                     '스크림 위로 겹친 투사광을 받은 연기자와 천 위로 번지는 아카이브 영상'
                 ),
-                caption: bi('Archive film mapped onto the set, not beside it.', '세트 옆이 아니라 세트 위에 얹은 아카이브 영상.'),
+                caption: bi(
+                    'Archive film mapped onto the set, not beside it.',
+                    '세트 옆이 아니라 세트 위에 얹은 아카이브 영상.'
+                ),
                 ratio: 'land'
             }
         ]
@@ -196,16 +199,16 @@ export const projects: Project[] = [
         slug: 'judson-church',
         index: '02',
         title: bi('A Portrait of Judson Memorial Church', 'A Portrait of Judson Memorial Church'),
-        roleLine: bi('Documentary short · NYU Tisch group project · 2025', '다큐멘터리 단편 · NYU 티시 그룹 프로젝트 · 2025'),
+        roleLine: bi(
+            'Documentary short · NYU Tisch group project · 2025',
+            '다큐멘터리 단편 · NYU 티시 그룹 프로젝트 · 2025'
+        ),
         year: '2025',
         summary: bi(
             'The Greenwich Village church that kept the sacred and the secular in one room, told through its archivist, its own archive and our camera.',
             '1890년부터 예술과 시위, 돌봄이 함께 있던 교회를 아키비스트와 교회의 기록으로 찍은 단편.'
         ),
-        facts: [
-            bi('Planning · Production · Camera · Sound', '기획 · 제작 · 촬영 · 녹음'),
-            bi('65%', '65%')
-        ],
+        facts: [bi('Planning · Production · Camera · Sound', '기획 · 제작 · 촬영 · 녹음'), bi('65%', '65%')],
         cover: '/images/judson/poster.webp',
         coverAlt: bi(
             'Documentary title card over a stained-glass rose window lit violet and gold',
@@ -218,7 +221,10 @@ export const projects: Project[] = [
         ),
         meta: [
             { label: bi('Year', '연도'), value: bi('2025', '2025') },
-            { label: bi('Form', '형태'), value: bi('Documentary short — NYU Tisch group project', '다큐멘터리 단편 — NYU 티시 그룹 프로젝트') },
+            {
+                label: bi('Form', '형태'),
+                value: bi('Documentary short — NYU Tisch group project', '다큐멘터리 단편 — NYU 티시 그룹 프로젝트')
+            },
             {
                 label: bi('Role', '역할'),
                 value: bi('Planning · Production · Camera · Sound', '기획 · 제작 · 촬영 · 녹음')
@@ -271,7 +277,10 @@ export const projects: Project[] = [
                     'The brick facade of Judson Memorial Church on Washington Square South, a pride banner in a ground-floor window',
                     '워싱턴 스퀘어 사우스에 있는 저드슨 메모리얼 교회의 벽돌 파사드와 1층 창가의 무지개 깃발'
                 ),
-                caption: bi('Washington Square South — the facade the film keeps returning to.', '워싱턴 스퀘어 사우스. 영상이 계속 돌아오는 파사드.'),
+                caption: bi(
+                    'Washington Square South — the facade the film keeps returning to.',
+                    '워싱턴 스퀘어 사우스. 영상이 계속 돌아오는 파사드.'
+                ),
                 ratio: 'land'
             }
         ],
@@ -308,8 +317,17 @@ export const projects: Project[] = [
         ),
         meta: [
             { label: bi('Year', '연도'), value: bi('2026', '2026') },
-            { label: bi('Form', '형태'), value: bi('Fandom MD package — fictional artist, AI-assisted', '팬덤 MD 패키지 — 가상 아티스트 · AI 제작') },
-            { label: bi('Role', '역할'), value: bi('Concept · Art direction · Image & music generation', '기획 · 아트디렉팅 · 이미지·음악 생성') },
+            {
+                label: bi('Form', '형태'),
+                value: bi(
+                    'Fandom MD package — fictional artist, AI-assisted',
+                    '팬덤 MD 패키지 — 가상 아티스트 · AI 제작'
+                )
+            },
+            {
+                label: bi('Role', '역할'),
+                value: bi('Concept · Art direction · Image & music generation', '기획 · 아트디렉팅 · 이미지·음악 생성')
+            },
             {
                 label: bi('Output', '결과물'),
                 value: bi('Key visual, 3 editions, teaser, 30s theme', '키비주얼 · 3개 에디션 · 티저 · 30초 테마')
@@ -355,31 +373,49 @@ export const projects: Project[] = [
         plates: [
             {
                 src: '/images/lovefactory/keyvisual.webp',
-                alt: bi('Grey linen package box with embossed LOVE FACTORY lettering on a dark surface', '어두운 배경 위, LOVE FACTORY가 음각된 회색 리넨 박스'),
-                caption: bi('Key visual — the object the whole set is cut from.', '키비주얼. 세트 전체가 여기서 잘려 나옵니다.'),
+                alt: bi(
+                    'Grey linen package box with embossed LOVE FACTORY lettering on a dark surface',
+                    '어두운 배경 위, LOVE FACTORY가 음각된 회색 리넨 박스'
+                ),
+                caption: bi(
+                    'Key visual — the object the whole set is cut from.',
+                    '키비주얼. 세트 전체가 여기서 잘려 나옵니다.'
+                ),
                 ratio: 'land'
             },
             {
                 src: '/images/lovefactory/keyvisual-light.webp',
-                alt: bi('The same package opened on a pale green surface, a necklace and a photo frame inside', '연한 초록 배경에서 열린 같은 패키지와 그 안의 목걸이, 포토 프레임'),
+                alt: bi(
+                    'The same package opened on a pale green surface, a necklace and a photo frame inside',
+                    '연한 초록 배경에서 열린 같은 패키지와 그 안의 목걸이, 포토 프레임'
+                ),
                 caption: bi('The same box, opened.', '같은 박스, 열린 모습.'),
                 ratio: 'land'
             },
             {
                 src: '/images/lovefactory/seoul.webp',
-                alt: bi('Seoul edition: a fold-out card with a city skyline drawing, a keyring and a ticket stub', '서울 에디션. 도시 스카이라인을 그린 접지 카드와 키링, 티켓'),
+                alt: bi(
+                    'Seoul edition: a fold-out card with a city skyline drawing, a keyring and a ticket stub',
+                    '서울 에디션. 도시 스카이라인을 그린 접지 카드와 키링, 티켓'
+                ),
                 caption: bi('Seoul edition.', '서울 에디션.'),
                 ratio: 'land'
             },
             {
                 src: '/images/lovefactory/bangkok.webp',
-                alt: bi('Bangkok edition: a fold-out card with a temple skyline, two charms and a ticket stub', '방콕 에디션. 사원 스카이라인을 그린 접지 카드와 참 두 개, 티켓'),
+                alt: bi(
+                    'Bangkok edition: a fold-out card with a temple skyline, two charms and a ticket stub',
+                    '방콕 에디션. 사원 스카이라인을 그린 접지 카드와 참 두 개, 티켓'
+                ),
                 caption: bi('Bangkok edition.', '방콕 에디션.'),
                 ratio: 'land'
             },
             {
                 src: '/images/lovefactory/layout.webp',
-                alt: bi('Flat-lay of the full package system: box, photocards, keyring, stickers, acrylic charms and film frames', '박스와 포토카드, 키링, 스티커, 아크릴 참, 필름 프레임을 펼쳐 놓은 패키지 시스템'),
+                alt: bi(
+                    'Flat-lay of the full package system: box, photocards, keyring, stickers, acrylic charms and film frames',
+                    '박스와 포토카드, 키링, 스티커, 아크릴 참, 필름 프레임을 펼쳐 놓은 패키지 시스템'
+                ),
                 caption: bi('The package system, flat.', '패키지 전체를 펼쳐서.'),
                 ratio: 'land'
             }
@@ -392,11 +428,7 @@ export const projects: Project[] = [
         audio: {
             src: '/media/lovefactory-theme-30s.mp3',
             label: bi('Play the theme — 0:30', '테마 듣기 — 0:30')
-        },
-        ai: bi(
-            'Made with AI — key visual, packaging renders, teaser and theme generated; concept, art direction and assembly by hand.',
-            '키비주얼과 패키지 렌더, 티저, 테마는 AI로 생성. 기획과 아트디렉팅, 조립은 직접 했습니다.'
-        )
+        }
     },
     {
         slug: 'emu-war',
@@ -424,9 +456,18 @@ export const projects: Project[] = [
         ),
         meta: [
             { label: bi('Year', '연도'), value: bi('2026', '2026') },
-            { label: bi('Form', '형태'), value: bi('Vertical short-form, 60s — episode 01 of a series', '세로형 숏폼 60초 — 시리즈 에피소드 01') },
-            { label: bi('Role', '역할'), value: bi('Concept · Style lock · Generation · Edit', '기획 · 스타일 설계 · 생성 · 편집') },
-            { label: bi('Output', '결과물'), value: bi('6 scenes, character sheets, original score', '6개 장면 · 캐릭터 시트 · 오리지널 스코어') }
+            {
+                label: bi('Form', '형태'),
+                value: bi('Vertical short-form, 60s — episode 01 of a series', '세로형 숏폼 60초 — 시리즈 에피소드 01')
+            },
+            {
+                label: bi('Role', '역할'),
+                value: bi('Concept · Style lock · Generation · Edit', '기획 · 스타일 설계 · 생성 · 편집')
+            },
+            {
+                label: bi('Output', '결과물'),
+                value: bi('6 scenes, character sheets, original score', '6개 장면 · 캐릭터 시트 · 오리지널 스코어')
+            }
         ],
         blocks: [
             {
@@ -468,24 +509,39 @@ export const projects: Project[] = [
         plates: [
             {
                 src: '/images/emu/still-3.webp',
-                alt: bi('Two soldiers aiming a machine gun at emus on a red plain', '붉은 평원에서 에뮤를 향해 기관총을 겨눈 두 군인'),
+                alt: bi(
+                    'Two soldiers aiming a machine gun at emus on a red plain',
+                    '붉은 평원에서 에뮤를 향해 기관총을 겨눈 두 군인'
+                ),
                 caption: bi('Scene 03 — the first engagement.', '장면 03 — 첫 교전.'),
                 ratio: 'tall'
             },
             {
                 src: '/images/emu/still-1.webp',
-                alt: bi('A soldier standing in a wheat field beside a machine gun, an emu in the distance', '밀밭에 선 군인과 기관총, 멀리 있는 에뮤'),
+                alt: bi(
+                    'A soldier standing in a wheat field beside a machine gun, an emu in the distance',
+                    '밀밭에 선 군인과 기관총, 멀리 있는 에뮤'
+                ),
                 caption: bi('Scene 01.', '장면 01.')
             },
             {
                 src: '/images/emu/still-5.webp',
-                alt: bi('Two emus walking away across the plain as a soldier watches', '군인이 지켜보는 가운데 평원을 가로질러 걸어가는 두 마리 에뮤'),
+                alt: bi(
+                    'Two emus walking away across the plain as a soldier watches',
+                    '군인이 지켜보는 가운데 평원을 가로질러 걸어가는 두 마리 에뮤'
+                ),
                 caption: bi('Scene 05 — the withdrawal.', '장면 05 — 철수.')
             },
             {
                 src: '/images/emu/contact-sheet.webp',
-                alt: bi('Contact sheet of six generated scenes with facing emu and soldier portraits', '여섯 장면과 에뮤·군인 초상이 함께 놓인 콘택트 시트'),
-                caption: bi('Contact sheet — the six scenes and the character sheets they were drawn from.', '콘택트 시트 — 여섯 장면과 그걸 그린 캐릭터 시트.')
+                alt: bi(
+                    'Contact sheet of six generated scenes with facing emu and soldier portraits',
+                    '여섯 장면과 에뮤·군인 초상이 함께 놓인 콘택트 시트'
+                ),
+                caption: bi(
+                    'Contact sheet — the six scenes and the character sheets they were drawn from.',
+                    '콘택트 시트 — 여섯 장면과 그걸 그린 캐릭터 시트.'
+                )
             }
         ],
         video: {
@@ -493,11 +549,7 @@ export const projects: Project[] = [
             poster: '/images/emu/still-3.webp',
             vertical: true,
             caption: bi('The film, 60 seconds, vertical.', '60초, 세로 영상.')
-        },
-        ai: bi(
-            'Made with AI — images, animation and score generated; style lock, direction, edit and subtitles by hand.',
-            '이미지와 애니메이션, 스코어는 AI로 생성. 스타일 설계와 연출, 편집, 자막은 직접 했습니다.'
-        )
+        }
     },
     {
         slug: 'the-dance',
@@ -527,7 +579,13 @@ export const projects: Project[] = [
         meta: [
             { label: bi('Period', '기간'), value: bi('2026.01 — 2026.10', '2026.01 — 2026.10') },
             { label: bi('Form', '형태'), value: bi('Feature documentary, in production', '장편 다큐멘터리, 제작 중') },
-            { label: bi('Role', '역할'), value: bi('Archive research · database · shoot tracking', '아카이브 리서치 · DB 구축 · 촬영 데이터 트래킹') },
+            {
+                label: bi('Role', '역할'),
+                value: bi(
+                    'Archive research · database · shoot tracking',
+                    '아카이브 리서치 · DB 구축 · 촬영 데이터 트래킹'
+                )
+            },
             { label: bi('Contribution', '기여'), value: bi('60%', '60%') }
         ],
         blocks: [
@@ -569,7 +627,10 @@ export const projects: Project[] = [
                     'A close view of the research sheet: interviewees, timecodes, source links and description columns',
                     '인터뷰 대상과 타임코드, 출처 링크, 설명 칸이 이어지는 리서치 시트의 확대 화면'
                 ),
-                caption: bi('One page of the working sheet — timecode, source, what is said, what is seen.', '작업용 시트 한 장 — 타임코드, 출처, 무슨 말이 나오고 무엇이 보이는지.'),
+                caption: bi(
+                    'One page of the working sheet — timecode, source, what is said, what is seen.',
+                    '작업용 시트 한 장 — 타임코드, 출처, 무슨 말이 나오고 무엇이 보이는지.'
+                ),
                 ratio: 'sheet'
             }
         ]
@@ -583,7 +644,10 @@ export const projectBySlug = (slug: string) => projects.find((p) => p.slug === s
 export const about = {
     label: bi('( About )', '( 소개 )'),
     statement: bi('I studied theatre. I tell stories with a camera.', '연극을 전공하고 카메라로 이야기합니다.'),
-    portraitAlt: bi('Joyce Hayon Kim, photographed outside a shuttered shopfront in Seoul', '서울의 닫힌 상점 앞에서 촬영한 김하연'),
+    portraitAlt: bi(
+        'Joyce Hayon Kim, photographed outside a shuttered shopfront in Seoul',
+        '서울의 닫힌 상점 앞에서 촬영한 김하연'
+    ),
     paragraphs: [
         bi(
             'I’m Joyce — 김하연 — finishing a BFA in Theatre Studies at NYU Tisch in December 2026, and spending this fall at Yonsei University studying media and communication. I grew up between Seoul and Oregon, so moving a story from one language into the other is the part of the work I’m least afraid of.',
@@ -606,7 +670,10 @@ export const about = {
         {
             year: '2022 — 2026.12',
             title: bi('New York University, Tisch School of the Arts', '뉴욕대학교 티시 예술대학'),
-            body: bi('BFA, Theatre Studies (Honors) — expected December 2026', '연극학 BFA (Honors) — 2026년 12월 졸업 예정')
+            body: bi(
+                'BFA, Theatre Studies (Honors) — expected December 2026',
+                '연극학 BFA (Honors) — 2026년 12월 졸업 예정'
+            )
         },
         {
             year: '2026.09 —',
@@ -616,7 +683,10 @@ export const about = {
         {
             year: '2022.06',
             title: bi('South Eugene High School', '사우스 유진 고등학교'),
-            body: bi('GPA 3.98 · National Honor Society · Rotary Interact', 'GPA 3.98 · National Honor Society · Rotary Interact')
+            body: bi(
+                'GPA 3.98 · National Honor Society · Rotary Interact',
+                'GPA 3.98 · National Honor Society · Rotary Interact'
+            )
         }
     ],
     tools: 'CapCut · Final Cut Pro · Photoshop · Illustrator · Canva · Figma · Max/MSP',
@@ -642,7 +712,10 @@ export const experience: { group: Bi; entries: Entry[] }[] = [
             {
                 date: '2026.01 — 10',
                 role: bi('Archival Assistant', '아카이브 어시스턴트'),
-                org: bi('“The Dance” — feature documentary, Prof. Rachel Myers · New York / Seoul', '〈The Dance〉 — 장편 다큐멘터리, Rachel Myers 교수 · 뉴욕 / 서울'),
+                org: bi(
+                    '“The Dance” — feature documentary, Prof. Rachel Myers · New York / Seoul',
+                    '〈The Dance〉 — 장편 다큐멘터리, Rachel Myers 교수 · 뉴욕 / 서울'
+                ),
                 note: bi('60%', '60%'),
                 detail: bi(
                     'Sources and captures archival footage across formats and eras, screens material in New York media libraries and checks rights and condition, and maintains the structured research database the production works from.',
@@ -652,7 +725,10 @@ export const experience: { group: Bi; entries: Entry[] }[] = [
             {
                 date: '2026.08',
                 role: bi('Co-creator', '공동 제작'),
-                org: bi('“Walking into Nostalgia” — immersive media performance, with Milla, Winnie & Holly · New York', '〈Walking into Nostalgia〉 — 몰입형 미디어 퍼포먼스, Milla·Winnie·Holly와 공동 제작 · 뉴욕'),
+                org: bi(
+                    '“Walking into Nostalgia” — immersive media performance, with Milla, Winnie & Holly · New York',
+                    '〈Walking into Nostalgia〉 — 몰입형 미디어 퍼포먼스, Milla·Winnie·Holly와 공동 제작 · 뉴욕'
+                ),
                 note: bi('Max/MSP 100%', 'Max/MSP 100%'),
                 detail: bi(
                     'Co-created an immersive performance combining aerial contortion, operatic voice and archival film from four cultural traditions; designed the sound and coded the live interaction in Max/MSP.',
@@ -672,7 +748,10 @@ export const experience: { group: Bi; entries: Entry[] }[] = [
             {
                 date: '2025',
                 role: bi('Documentary — planning, production, camera, sound', '다큐멘터리 — 기획 · 제작 · 촬영 · 녹음'),
-                org: bi('“A Portrait of Judson Memorial Church” — NYU Tisch group project · New York', '〈A Portrait of Judson Memorial Church〉 — NYU 티시 그룹 프로젝트 · 뉴욕'),
+                org: bi(
+                    '“A Portrait of Judson Memorial Church” — NYU Tisch group project · New York',
+                    '〈A Portrait of Judson Memorial Church〉 — NYU 티시 그룹 프로젝트 · 뉴욕'
+                ),
                 note: bi('65%', '65%'),
                 detail: bi(
                     'Wrote the research dossier and interview questions, recorded the archivist interview and B-roll, and assembled the cut with the church’s archival footage.',
@@ -718,7 +797,10 @@ export const experience: { group: Bi; entries: Entry[] }[] = [
             {
                 date: '2026.08',
                 role: bi('Volunteer, Industry Team', '자원활동가 · 인더스트리팀'),
-                org: bi('EIDF2026 — EBS International Documentary Festival · Seoul', 'EIDF2026 — EBS국제다큐영화제 · 서울'),
+                org: bi(
+                    'EIDF2026 — EBS International Documentary Festival · Seoul',
+                    'EIDF2026 — EBS국제다큐영화제 · 서울'
+                ),
                 detail: bi(
                     'Supported on-site operations for the industry programme, including the K-DOCS pitching event, and wrote the minutes of the jury meeting.',
                     'K-DOCS 피칭을 비롯한 인더스트리 프로그램 현장을 도왔고, 심사위원 회의 회의록을 썼습니다.'
