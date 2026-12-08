@@ -1604,7 +1604,9 @@ html[data-lang='ko'] .alt-line .t-ko {
 }
 
 @media print {
-    .site-head,
+    .island-dock,
+    .island-veil,
+    .island-spacer,
     .site-foot,
     .case-next {
         display: none;
