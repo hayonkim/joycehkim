@@ -112,12 +112,19 @@ export default function DynamicIsland() {
 
                             <nav className="ip-nav" aria-label="Main">
                                 {nav.map((item, i) => (
-                                    <a
+                                    <motion.a
                                         key={item.href}
                                         href={item.href}
                                         className="ip-link"
                                         data-active={isCurrent(item.href) ? 'true' : undefined}
                                         onClick={() => setOpen(false)}
+                                        initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{
+                                            duration: 0.32,
+                                            delay: 0.06 + i * 0.045,
+                                            ease: [0.22, 0.61, 0.36, 1]
+                                        }}
                                     >
                                         <span className="ip-num mono">{String(i + 1).padStart(2, '0')}</span>
                                         <span className="ip-name">
@@ -126,7 +133,7 @@ export default function DynamicIsland() {
                                         <span className="ip-arrow" aria-hidden="true">
                                             ↗
                                         </span>
-                                    </a>
+                                    </motion.a>
                                 ))}
                             </nav>
 

@@ -283,14 +283,13 @@ html[data-lang='ko'] .alt-line .t-ko {
     flex: none;
     width: 1px;
     height: 14px;
-    margin: 0 4px 0 10px;
+    margin: 0 2px 0 auto;
     background: rgba(242, 241, 236, 0.18);
 }
 
 .ic-lang {
     height: 100%;
-    margin-left: auto;
-    padding: 0 12px 0 8px;
+    padding: 0 12px 0 10px;
     font-size: 11.5px;
     letter-spacing: 0.06em;
     color: rgba(242, 241, 236, 0.68);
@@ -304,7 +303,7 @@ html[data-lang='ko'] .alt-line .t-ko {
 /* expanded panel */
 
 .island-panel {
-    padding: 13px 16px 15px;
+    padding: 13px 16px 16px;
 }
 
 .ip-head {
@@ -388,10 +387,12 @@ html[data-lang='ko'] .alt-line .t-ko {
 
 .ip-foot {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-top: 12px;
+    margin-top: 13px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(242, 241, 236, 0.1);
 }
 
 .ip-links {
