@@ -45,3 +45,6 @@ yarn-error.log*
 
 # full Pretendard sources used by scripts/subset-korean-font.py
 /.tmp-fonts/
+
+# typescript build info
+*.tsbuildinfo
