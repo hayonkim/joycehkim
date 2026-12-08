@@ -75,6 +75,7 @@ def main() -> None:
     print(f"{len(text)} characters ({hangul} Hangul)")
 
     OUT.mkdir(parents=True, exist_ok=True)
+    SRC_DIR.mkdir(exist_ok=True)
     text_file = SRC_DIR / "charset.txt"
     text_file.write_text(text, encoding="utf-8")
 
