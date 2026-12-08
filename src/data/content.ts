@@ -217,7 +217,7 @@ export const projects: Project[] = [
         coverRatio: 'video',
         lead: bi(
             'Judson Memorial Church has stood on Washington Square since 1890, and has spent most of that time in the middle of the argument — art, protest, care, dance. Our short goes looking for the room where that happens, guided by the church’s archivist.',
-            '워싱턴 스퀘어에 있는 저드슨 메모리얼 교회는 교회이면서 교회로만 있지 않았던 곳입니다. 춤과 연극, 시위와 돌봄이 이 안에서 벌어졌고, 그 기록이 교회 아카이브에 남아 있습니다. 단편은 그 자료와 자료를 지키는 사람으로 만들었습니다.'
+            '워싱턴 스퀘어의 저드슨 메모리얼 교회는 교회이면서 교회로만 있지 않았던 곳입니다. 춤과 연극, 시위와 돌봄이 이 안에서 벌어졌고, 그 기록이 교회 아카이브에 남아 있습니다. 단편은 그 아카이브와, 아카이브를 지키는 사람으로 만들었습니다.'
         ),
         meta: [
             { label: bi('Year', '연도'), value: bi('2025', '2025') },
