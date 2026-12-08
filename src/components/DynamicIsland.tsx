@@ -78,6 +78,18 @@ export default function DynamicIsland() {
     return (
         <>
             <div className="island-veil" aria-hidden="true" />
+            <AnimatePresence>
+                {open ? (
+                    <motion.div
+                        className="island-scrim"
+                        aria-hidden="true"
+                        initial={reduceMotion ? false : { opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={reduceMotion ? undefined : { opacity: 0 }}
+                        transition={{ duration: 0.25, ease: [0.22, 0.61, 0.36, 1] }}
+                    />
+                ) : null}
+            </AnimatePresence>
             <div className="island-dock">
             <motion.div
                 ref={shellRef}

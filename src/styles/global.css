@@ -224,6 +224,16 @@ html[data-lang='ko'] .alt-line .t-ko {
     background: linear-gradient(to bottom, var(--paper) 44%, rgba(242, 241, 236, 0));
 }
 
+/* the page steps back while the menu is open */
+.island-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 84;
+    background: rgba(242, 241, 236, 0.62);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+
 .island-dock {
     position: fixed;
     top: 14px;
