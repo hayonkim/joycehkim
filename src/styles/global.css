@@ -356,7 +356,7 @@ html[data-lang='ko'] .alt-line .t-ko {
 }
 
 .hero-text {
-    max-width: 56rem;
+    max-width: 62rem;
 }
 
 .hero-kicker {
@@ -379,7 +379,7 @@ html[data-lang='ko'] .alt-line .t-ko {
     line-height: 1.26;
     letter-spacing: -0.03em;
     font-weight: 400;
-    text-wrap: balance;
+    text-wrap: pretty;
 }
 
 .statement span {

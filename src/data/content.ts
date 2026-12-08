@@ -27,11 +27,11 @@ export const hero = {
             '무대 뒤의 이야기를 사람들 앞으로 꺼내는 콘텐츠를 만듭니다.'
         ),
         bi(
-            'Planning, shooting, editing and subtitles — alone. In Seoul and New York, in Korean and English.',
-            '기획부터 촬영, 편집, 자막까지 혼자 합니다. 서울과 뉴욕에서, 한국어와 영어로.'
+            'Planning, shooting, editing and subtitles — all one person.',
+            '기획부터 촬영, 편집, 자막까지 혼자 합니다.'
         )
     ],
-    label: bi('( Seoul · New York )', '( 서울 · 뉴욕 )')
+    label: bi('( Seoul · New York · Korean · English )', '( 서울 · 뉴욕 · 한국어 · 영어 )')
 };
 
 /** the three things a reader should get in the first screen */
