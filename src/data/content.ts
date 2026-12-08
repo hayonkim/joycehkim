@@ -106,7 +106,7 @@ export const projects: Project[] = [
         ),
         facts: [
             bi('Concept · Sound · Max/MSP', '기획 · 사운드 · Max/MSP 코딩'),
-            bi('Max/MSP 100%', 'Max/MSP 100%')
+            bi('Co-created with Milla, Winnie & Holly', 'Milla·Winnie·Holly와 공동 제작')
         ],
         cover: '/images/nostalgia/stage.webp',
         coverAlt: bi(
