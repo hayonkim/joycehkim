@@ -334,7 +334,8 @@ html[data-lang='ko'] .alt-line .t-ko {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: clamp(24px, 4vh, 56px) 0 clamp(28px, 5vh, 56px);
+    padding-top: clamp(24px, 4vh, 56px);
+    padding-bottom: clamp(28px, 5vh, 56px);
 }
 
 .hero-figure {
