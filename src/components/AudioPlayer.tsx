@@ -1,35 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
+import type { Bi } from '@/data/content';
+import { B } from '@/lib/i18n';
 
-type Props = {
-    src: string;
-    title: string;
-    meta?: string;
-};
-
-function fmt(seconds: number) {
-    if (!Number.isFinite(seconds)) return '0:00';
-    const m = Math.floor(seconds / 60);
-    const s = Math.floor(seconds % 60);
-    return `${m}:${String(s).padStart(2, '0')}`;
-}
-
-export default function AudioPlayer({ src, title, meta }: Props) {
-    const audio = useRef<HTMLAudioElement | null>(null);
+export default function AudioPlayer({ src, label }: { src: string; label: Bi }) {
+    const ref = useRef<HTMLAudioElement | null>(null);
     const [playing, setPlaying] = useState(false);
     const [progress, setProgress] = useState(0);
-    const [time, setTime] = useState(0);
 
     useEffect(() => {
-        const el = audio.current;
+        const el = ref.current;
         if (!el) return;
         const onTime = () => {
-            setTime(el.currentTime);
-            setProgress(el.duration ? (el.currentTime / el.duration) * 100 : 0);
+            if (el.duration) setProgress((el.currentTime / el.duration) * 100);
         };
         const onEnd = () => {
             setPlaying(false);
             setProgress(0);
-            setTime(0);
         };
         el.addEventListener('timeupdate', onTime);
         el.addEventListener('ended', onEnd);
@@ -40,41 +26,29 @@ export default function AudioPlayer({ src, title, meta }: Props) {
     }, []);
 
     const toggle = () => {
-        const el = audio.current;
+        const el = ref.current;
         if (!el) return;
-        if (playing) {
-            el.pause();
-            setPlaying(false);
-        } else {
+        if (el.paused) {
             void el.play();
             setPlaying(true);
+        } else {
+            el.pause();
+            setPlaying(false);
         }
     };
 
     return (
-        <div className="audio-row">
-            <button className="play-btn" onClick={toggle} aria-label={playing ? 'Pause theme' : 'Play theme'}>
-                {playing ? (
-                    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-                        <rect x="2" y="1" width="3" height="10" fill="currentColor" />
-                        <rect x="7" y="1" width="3" height="10" fill="currentColor" />
-                    </svg>
-                ) : (
-                    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-                        <path d="M3 1.5 L10.5 6 L3 10.5 Z" fill="currentColor" />
-                    </svg>
-                )}
+        <div className="audio-line">
+            <audio ref={ref} src={src} preload="none" />
+            <button type="button" onClick={toggle} aria-pressed={playing}>
+                <span className={`mark${playing ? ' is-on' : ''}`} aria-hidden="true" />
+                <span>
+                    {playing ? <B v={{ en: 'Pause', ko: '일시정지' }} /> : <B v={label} />}
+                </span>
             </button>
-            <div className="audio-text">
-                <strong>{title}</strong>
-                <div className="audio-bar">
-                    <i style={{ width: `${progress}%` }} />
-                </div>
-            </div>
-            <span className="mono">
-                {fmt(time)} / {meta || '0:30'}
+            <span className="bar">
+                <i style={{ width: `${progress}%` }} />
             </span>
-            <audio ref={audio} src={src} preload="none" />
         </div>
     );
 }
