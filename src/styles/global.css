@@ -220,6 +220,18 @@ html[data-lang='ko'] .alt-line .t-ko {
     padding: 20px 0 16px;
 }
 
+/* content sliding under the bar fades out instead of being cut */
+.site-head::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -16px;
+    height: 16px;
+    background: linear-gradient(to bottom, var(--paper), rgba(242, 241, 236, 0));
+    pointer-events: none;
+}
+
 .head-inner {
     max-width: none;
     display: grid;
