@@ -1,12 +1,12 @@
 import Layout from '@/components/Layout';
-import { about, site } from '@/data/content';
+import { about, site, strengths } from '@/data/content';
 import { B } from '@/lib/i18n';
 
 export default function About() {
     return (
         <Layout
             title="About"
-            description="Joyce Hayon Kim (김하연) — video maker and content planner, NYU Tisch Theatre Studies. Short-form, documentary and archive research in Seoul and New York."
+            description="Joyce Hayon Kim (김하연) — content creator, NYU Tisch Theatre Studies. Video, social media and archive research in Seoul and New York."
         >
             <div className="shell page-fade">
                 <header className="about-head">
@@ -36,13 +36,16 @@ export default function About() {
                 </div>
 
                 <div className="strengths">
-                    {about.strengths.map((s) => (
+                    {strengths.map((s) => (
                         <div className="strength" key={s.title.en}>
-                            <h3>
+                            <h2>
                                 <B v={s.title} />
-                            </h3>
-                            <p>
-                                <B v={s.body} />
+                            </h2>
+                            <p className="strength-line">
+                                <B v={s.line} />
+                            </p>
+                            <p className="strength-detail">
+                                <B v={s.detail} />
                             </p>
                         </div>
                     ))}

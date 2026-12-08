@@ -30,7 +30,16 @@ instant and needs no reload. `_document.tsx` sets the attribute from
 - `public/media/*` — Love Factory teaser and theme, Emu War short
 - `public/fonts/Pretendard-*.woff2` — Korean, subset to the glyphs this site uses.
   **If you add Korean copy, subset the font again** or the new characters will fall
-  back to the system Korean font.
+  back to the system Korean font:
+
+  ```bash
+  npm run build
+  python3 scripts/subset-korean-font.py   # needs `pyftsubset` (fonttools)
+  ```
+
+  The script reads every prerendered page in `.next/server/pages`, collects the
+  characters, and rewrites the three weight files (about 48 KB each). The full
+  Pretendard OTFs are downloaded into `.tmp-fonts/` once and are not committed.
 
 ## Development
 

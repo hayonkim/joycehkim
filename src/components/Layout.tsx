@@ -17,10 +17,10 @@ type Props = {
 export default function Layout({ children, title, description, path, image = '/og.jpg' }: Props) {
     const router = useRouter();
     const canonical = path || router.asPath.split('?')[0];
-    const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — Video · Social · Archive research`;
+    const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — Content Creator`;
     const pageDescription =
         description ||
-        'Joyce Hayon Kim (김하연) — video, social media and archive research. Short-form and documentary work for the National Theater of Korea, NYU Tisch Drama and independent productions in Seoul and New York.';
+        'Joyce Hayon Kim (김하연) — content creator working in video, social media and archive research. Short-form and documentary work for the National Theater of Korea, NYU Tisch Drama and independent productions in Seoul and New York.';
 
     const isCurrent = (href: string) => {
         if (href.startsWith('/#')) return false;
@@ -89,6 +89,9 @@ export default function Layout({ children, title, description, path, image = '/o
 
             <footer className="site-foot" id="contact">
                 <div className="shell">
+                    <p className="foot-cta">
+                        <B v={{ en: 'Let’s talk.', ko: '직접 대화 나누시죠!' }} />
+                    </p>
                     <div className="foot-top">
                         <div>
                             <p className="foot-name">

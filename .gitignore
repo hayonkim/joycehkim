@@ -42,3 +42,6 @@ yarn-error.log*
 
 # static export (local preview only)
 /out/
+
+# full Pretendard sources used by scripts/subset-korean-font.py
+/.tmp-fonts/

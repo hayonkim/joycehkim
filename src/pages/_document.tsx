@@ -1,6 +1,6 @@
 import Document, { Html, Head, Main, NextScript, DocumentContext } from 'next/document';
 
-const langBoot = `try{var l=localStorage.getItem('jhkim-lang');document.documentElement.setAttribute('data-lang',l==='ko'?'ko':'en')}catch(e){document.documentElement.setAttribute('data-lang','en')}`;
+const langBoot = `try{var s=localStorage.getItem('jhkim-lang');var l=(s==='ko'||s==='en')?s:((navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en');document.documentElement.setAttribute('data-lang',l)}catch(e){document.documentElement.setAttribute('data-lang','en')}`;
 
 class MyDocument extends Document {
     static async getInitialProps(ctx: DocumentContext) {

@@ -39,9 +39,6 @@ export default function CaseStudy({ project, next }: Props) {
                     <h1 className="case-title">
                         <B v={project.title} />
                     </h1>
-                    <p className="alt-line">
-                        <B v={project.title} />
-                    </p>
                     <p className="case-lead">
                         <B v={project.lead} />
                     </p>
@@ -85,18 +82,18 @@ export default function CaseStudy({ project, next }: Props) {
                 ) : null}
 
                 <div className="case-body">
-                    {project.sections.map((s) => (
-                        <section className="section" key={s.label.en}>
-                            <h2 className="section-label">
-                                <B v={s.label} />
+                    {project.blocks.map((b) => (
+                        <section className="block" key={b.label.en}>
+                            <h2 className="block-label">
+                                <B v={b.label} />
                             </h2>
-                            <div className="section-body">
-                                {s.body.map((para) => (
-                                    <p key={para.en}>
-                                        <B v={para} />
-                                    </p>
+                            <ul className="block-lines">
+                                {b.lines.map((line) => (
+                                    <li key={line.en}>
+                                        <B v={line} />
+                                    </li>
                                 ))}
-                            </div>
+                            </ul>
                         </section>
                     ))}
 
@@ -168,7 +165,7 @@ export default function CaseStudy({ project, next }: Props) {
                             <B v={next.title} />
                         </span>
                         <span className="nx-role">
-                            <B v={next.roleLine} /> · {next.year}
+                            <B v={next.roleLine} />
                         </span>
                     </Link>
                 </nav>

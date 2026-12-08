@@ -14,13 +14,13 @@ export default function Experience() {
                         <B v={{ en: '( Experience )', ko: '( 경력 )' }} />
                     </p>
                     <h1 className="exp-title">
-                        <B v={{ en: 'What I have made, and when.', ko: '무엇을, 언제 만들었나' }} />
+                        <B v={{ en: 'What I have made, and where.', ko: '지금까지 한 일' }} />
                     </h1>
                     <p className="exp-intro">
                         <B
                             v={{
-                                en: 'Production, archive research, editorial and social, newest first. The percentages are my share of each piece.',
-                                ko: '제작과 아카이브 리서치, 에디토리얼, 소셜. 최근 순입니다. 퍼센트는 제가 맡은 몫입니다.'
+                                en: 'Production and archive research, then editorial and social, then design and teaching. Newest first; the percentages are my share of each piece.',
+                                ko: '제작과 아카이브 리서치, 에디토리얼과 소셜, 디자인과 교육 순으로 최근 것부터 정리했습니다. 퍼센트는 제가 맡은 몫입니다.'
                             }}
                         />
                     </p>

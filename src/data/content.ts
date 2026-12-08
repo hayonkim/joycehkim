@@ -4,7 +4,7 @@ export const bi = (en: string, ko: string): Bi => ({ en, ko });
 export const site = {
     name: 'Joyce Hayon Kim',
     nameKo: '김하연',
-    role: bi('Video · Social · Archive research', '영상 · 소셜 · 아카이브'),
+    role: bi('Content Creator — Video · Social Media', '콘텐츠 크리에이터 — 영상 · 소셜미디어'),
     email: 'hk3973@nyu.edu',
     instagram: '@joyceehkimm_',
     instagramUrl: 'https://www.instagram.com/joyceehkimm_/',
@@ -20,32 +20,64 @@ export const nav = [
 ];
 
 export const hero = {
+    kicker: bi('Content Creator · Video · Social Media', '콘텐츠 크리에이터 · 영상 · 소셜미디어'),
     statement: [
         bi(
-            'I make video about performance — the part that happens backstage as much as on it.',
-            '공연을 소재로 영상을 만듭니다. 무대 위만큼 무대 뒤도 봅니다.'
+            'I make content that brings the story behind the stage out in front of people.',
+            '무대 뒤의 이야기를 사람들 앞으로 꺼내는 콘텐츠를 만듭니다.'
         ),
         bi(
-            'Shooting, editing and archive research, in Korean and English, from Seoul and New York.',
-            '촬영과 편집, 아카이브 조사. 서울과 뉴욕에서, 한국어와 영어로.'
+            'Planning, shooting, editing and subtitles — alone. In Seoul and New York, in Korean and English.',
+            '기획부터 촬영, 편집, 자막까지 혼자 합니다. 서울과 뉴욕에서, 한국어와 영어로.'
         )
     ],
     label: bi('( Seoul · New York )', '( 서울 · 뉴욕 )')
 };
 
+/** the three things a reader should get in the first screen */
+export const strengths = [
+    {
+        title: bi('End to end, alone', '혼자서 끝까지'),
+        line: bi('Planning, shooting, editing, subtitles — one person', '기획 · 촬영 · 편집 · 자막까지 1인 제작'),
+        detail: bi(
+            'Two films for the National Theater of Korea, the department TikTok, a 60-second history short — all made alone, from idea to subtitle file.',
+            '국립극장 공연 리뷰와 백스테이지 투어, 학과 공식 틱톡, 60초 역사 숏폼을 혼자 만들었습니다. 팀이 필요한 순간은 먼저 말합니다.'
+        )
+    },
+    {
+        title: bi('Official channels', '공식 채널 감각'),
+        line: bi('A year on the department TikTok · published by the National Theater', '학과 공식 틱톡 1년 · 국립극장 공식 홈페이지 게재'),
+        detail: bi(
+            'A year of short-form for Tisch Drama’s official TikTok as “Arts Rep Joyce”, and two films published on the National Theater of Korea’s website.',
+            '〈Life After 9–5: Studio Day〉로 1년 동안 학과 공식 틱톡에 올렸고, 국립극장 공식 홈페이지에 영상 두 편이 실렸습니다.'
+        )
+    },
+    {
+        title: bi('Korean and English', '한 · 영 이중언어'),
+        line: bi('Sole interpreter for a director on a New York musical', '뉴욕 뮤지컬 현장에서 연출가 단독 통역'),
+        detail: bi(
+            'Interviews, subtitles and live interpretation in both directions — on the production team of the musical “Blue Blind” in New York.',
+            '두 언어 사이의 인터뷰와 자막, 현장 통역. 뮤지컬 〈Blue Blind〉 제작팀에서 조연출과 통역을 함께 맡았습니다.'
+        )
+    }
+];
+
 export type Meta = { label: Bi; value: Bi };
 export type Link = { label: Bi; href: string };
 export type Plate = { src: string; alt: Bi; caption?: Bi; ratio?: 'wide' | 'land' | 'square' | 'tall' | 'sheet' };
-export type Section = { label: Bi; body: Bi[] };
+/** a case-study block: a short label and one to three short lines */
+export type Block = { label: Bi; lines: Bi[] };
 
 export type Project = {
     slug: string;
     index: string;
     title: Bi;
-    /** secondary line in the list caption: role, collaborators, year */
+    /** secondary line in the list caption: the form, and when */
     roleLine: Bi;
     year: string;
     summary: Bi;
+    /** two short scannable facts under the list caption: role, contribution */
+    facts: Bi[];
     cover: string;
     coverAlt: Bi;
     coverRatio: 'land' | 'wide' | 'video' | 'sheet' | 'tall';
@@ -53,7 +85,7 @@ export type Project = {
     noHero?: boolean;
     lead: Bi;
     meta: Meta[];
-    sections: Section[];
+    blocks: Block[];
     plates: Plate[];
     video?: { src: string; poster: string; caption: Bi; vertical?: boolean };
     audio?: { src: string; label: Bi };
@@ -65,13 +97,17 @@ export const projects: Project[] = [
     {
         slug: 'walking-into-nostalgia',
         index: '01',
-        title: bi('Walking into Nostalgia', '노스탤지어 속으로 걷다'),
-        roleLine: bi('Co-creator, with Milla, Winnie & Holly', 'Milla·Winnie·Holly와 공동 제작'),
-        year: '2026',
+        title: bi('Walking into Nostalgia', 'Walking into Nostalgia'),
+        roleLine: bi('Immersive media performance · 2026.08', '몰입형 미디어 퍼포먼스 · 2026.08'),
+        year: '2026.08',
         summary: bi(
-            'A performance you walk into: aerial contortion overhead, an operatic voice, and archival film from four traditions answering both, live.',
-            '걸어 들어가는 공연. 머리 위 공중 곡예, 오페라의 목소리, 네 문화권의 아카이브 필름이 실시간으로 엮입니다.'
+            'A performance you walk into: aerial contortion, an operatic voice and archival film from four traditions, answering each other live.',
+            '공중 곡예와 오페라, 네 문화권의 아카이브 필름을 한 공간에 놓고 실시간으로 반응하게 만든 공연.'
         ),
+        facts: [
+            bi('Concept · Sound · Max/MSP', '기획 · 사운드 · Max/MSP 코딩'),
+            bi('Max/MSP 100%', 'Max/MSP 100%')
+        ],
         cover: '/images/nostalgia/stage.webp',
         coverAlt: bi(
             'A performer on an aerial hoop in front of a projected archival image, another performer standing below in the same room',
@@ -79,11 +115,11 @@ export const projects: Project[] = [
         ),
         coverRatio: 'wide',
         lead: bi(
-            'An immersive media performance made in New York in August 2026 with Milla, Winnie and Holly. Aerial work, an operatic voice and archival film from four cultural traditions shared one room and answered each other live.',
-            '2026년 8월, 뉴욕. Milla·Winnie·Holly와 함께 만든 몰입형 미디어 퍼포먼스입니다. 공중 곡예와 오페라, 네 문화권의 아카이브 필름이 한 공간에 놓이고 실시간으로 서로에게 말을 걸었습니다.'
+            'New York, August 2026. An immersive media performance made with Milla, Winnie and Holly: aerial work, an operatic voice and archival film from four cultural traditions in one room, reacting to each other live.',
+            '2026년 8월, 뉴욕. Milla·Winnie·Holly와 넷이 만든 몰입형 미디어 퍼포먼스입니다. 공중 곡예와 오페라, 네 문화권의 아카이브 필름이 같은 공간에서 서로 반응했습니다.'
         ),
         meta: [
-            { label: bi('Year', '연도'), value: bi('2026.08', '2026.08') },
+            { label: bi('Period', '기간'), value: bi('2026.08', '2026.08') },
             {
                 label: bi('Form', '형태'),
                 value: bi(
@@ -94,30 +130,43 @@ export const projects: Project[] = [
             { label: bi('Role', '역할'), value: bi('Concept, sound, Max/MSP', '기획 · 사운드 · Max/MSP 코딩') },
             { label: bi('Contribution', '기여'), value: bi('Max/MSP 100%', 'Max/MSP 100%') }
         ],
-        sections: [
+        blocks: [
             {
-                label: bi('( What it is )', '( 개요 )'),
-                body: [
+                label: bi('Why', '왜'),
+                lines: [
                     bi(
-                        'The concept reads nostalgia not as private longing but as something collective and spatial: migration, inheritance, and the footage a culture keeps of itself. Archive films from four traditions were projected onto the set, and the performers moved inside them rather than in front of them.',
-                        '노스탤지어를 개인의 그리움으로만 두지 않았습니다. 이주와 문화유산이 겹쳐 있는 집단의 경험, 그리고 한 사회가 스스로에 대해 남겨 둔 영상으로 봤습니다. 네 문화권의 아카이브 필름을 세트 위에 투사했고, 연기자들은 그 앞이 아니라 그 안에서 움직였습니다.'
+                        'Because nostalgia, for people who have moved between countries, is not private longing. It is a shared, spatial thing — migration, inheritance, and the footage a culture keeps of itself.',
+                        '이주해 본 사람에게 노스탤지어는 개인의 그리움이 아닙니다. 문화유산과 옮겨 다닌 기억, 그리고 한 사회가 스스로에 대해 남겨 둔 영상입니다.'
                     ),
                     bi(
-                        'Four people made it together — Milla, Winnie, Holly and me — with each of us holding a different material: the body, the voice, the image, the system that made them talk.',
-                        '네 사람이 함께 만들었습니다. Milla·Winnie·Holly, 그리고 저. 각자 다른 재료를 하나씩 맡았습니다. 몸, 목소리, 이미지, 그리고 그 셋이 서로 말을 걸게 하는 시스템.'
+                        'We wanted the audience inside the image, not standing in front of it.',
+                        '관객이 영상 앞에 서는 게 아니라 영상 안으로 걸어 들어오게 하려 했습니다.'
                     )
                 ]
             },
             {
-                label: bi('( What I did )', '( 맡은 일 )'),
-                body: [
+                label: bi('How', '어떻게'),
+                lines: [
                     bi(
-                        'I co-created the piece and took the sound and the interaction design. In Max/MSP I mapped live movement and voice to the projected footage so the archive responded to the performers instead of running beside them.',
-                        '공동 제작자로 사운드와 인터랙션을 맡았습니다. Max/MSP에서 라이브 움직임과 목소리를 투사 영상에 연결해, 아카이브가 옆에서 따로 흐르지 않고 공연을 따라 움직이게 했습니다.'
+                        'In Max/MSP I mapped live movement and voice to the projected footage, so the archive followed the performers instead of running beside them.',
+                        'Max/MSP에서 공연자의 움직임과 목소리를 투사 영상에 연결했습니다. 아카이브가 옆에서 따로 흐르지 않고 공연을 따라 움직이게요.'
                     ),
                     bi(
-                        'I learned Max/MSP for this piece, sitting with a Stony Brook professor until the patch did what the room needed. Most of the work was in the failures: a gesture that read as noise, a clip that arrived a beat late, and the delay that finally made it feel like memory.',
-                        'Max/MSP는 이 작업 때문에 스토니브룩대 교수님께 찾아가 배웠습니다. 패치가 공간에 맞게 돌아갈 때까지 붙잡고 있었고, 시간의 대부분은 실패였습니다. 소음처럼 들리던 동작, 한 박자 늦게 도착하던 클립, 그걸 결국 기억처럼 느껴지게 만든 딜레이.'
+                        'I learned Max/MSP for this piece, sitting with a Stony Brook professor until the patch did what the room needed.',
+                        'Max/MSP는 이 작업 때문에 스토니브룩대 교수님께 직접 찾아가 배웠습니다. 패치가 공간에 맞게 돌아갈 때까지 붙잡고 있었습니다.'
+                    ),
+                    bi(
+                        'A gesture that read as noise, a clip that arrived a beat late — and the delay that finally made it feel like memory.',
+                        '소음처럼 들리던 동작, 한 박자 늦게 도착하던 클립. 결국 그 딜레이가 기억처럼 느껴지게 만들었습니다.'
+                    )
+                ]
+            },
+            {
+                label: bi('Who did what', '네 사람'),
+                lines: [
+                    bi(
+                        'Four of us, one material each: the body (Milla), the voice (Winnie), the image (Holly), the system that made them talk (me).',
+                        '넷이 각자 다른 재료를 맡았습니다. 몸(Milla), 목소리(Winnie), 이미지(Holly), 그리고 그 셋이 서로 말을 걸게 하는 시스템(저).'
                     )
                 ]
             }
@@ -146,13 +195,17 @@ export const projects: Project[] = [
     {
         slug: 'judson-church',
         index: '02',
-        title: bi('A Portrait of Judson Memorial Church', '저드슨 메모리얼 교회 초상'),
-        roleLine: bi('Documentary short — planning, production, camera, sound', '다큐멘터리 단편 — 기획 · 제작 · 촬영 · 녹음'),
+        title: bi('A Portrait of Judson Memorial Church', 'A Portrait of Judson Memorial Church'),
+        roleLine: bi('Documentary short · NYU Tisch group project · 2025', '다큐멘터리 단편 · NYU 티시 그룹 프로젝트 · 2025'),
         year: '2025',
         summary: bi(
-            'The Greenwich Village church that kept the sacred and the secular in one room — told through its archivist, its own archive, and our camera.',
-            '신성과 세속을 한 방에 둔 그리니치빌리지의 교회. 교회의 아키비스트, 교회가 스스로 남긴 기록, 그리고 우리의 카메라로 그렸습니다.'
+            'The Greenwich Village church that kept the sacred and the secular in one room, told through its archivist, its own archive and our camera.',
+            '1890년부터 예술과 시위, 돌봄이 함께 있던 교회를 아키비스트와 교회의 기록으로 찍은 단편.'
         ),
+        facts: [
+            bi('Planning · Production · Camera · Sound', '기획 · 제작 · 촬영 · 녹음'),
+            bi('65%', '65%')
+        ],
         cover: '/images/judson/poster.webp',
         coverAlt: bi(
             'Documentary title card over a stained-glass rose window lit violet and gold',
@@ -160,8 +213,8 @@ export const projects: Project[] = [
         ),
         coverRatio: 'video',
         lead: bi(
-            'Judson Memorial Church has stood on Washington Square since 1890 and has spent most of that time in the middle of the argument — art, protest, care, dance. Our short goes looking for the room where that happens, guided by the church’s archivist.',
-            '1890년부터 워싱턴 스퀘어에 서 있는 교회입니다. 그동안 예술과 시위, 돌봄과 춤이 벌어지는 자리 한가운데에 있었습니다. 단편은 그 일이 실제로 일어나는 방을, 교회 아키비스트와 함께 찾아갑니다.'
+            'Judson Memorial Church has stood on Washington Square since 1890, and has spent most of that time in the middle of the argument — art, protest, care, dance. Our short goes looking for the room where that happens, guided by the church’s archivist.',
+            '워싱턴 스퀘어에 있는 저드슨 메모리얼 교회는 교회이면서 교회로만 있지 않았던 곳입니다. 춤과 연극, 시위와 돌봄이 이 안에서 벌어졌고, 그 기록이 교회 아카이브에 남아 있습니다. 단편은 그 자료와 자료를 지키는 사람으로 만들었습니다.'
         ),
         meta: [
             { label: bi('Year', '연도'), value: bi('2025', '2025') },
@@ -172,26 +225,35 @@ export const projects: Project[] = [
             },
             { label: bi('Contribution', '기여'), value: bi('65%', '65%') }
         ],
-        sections: [
+        blocks: [
             {
-                label: bi('( What it is )', '( 개요 )'),
-                body: [
+                label: bi('Why', '왜'),
+                lines: [
                     bi(
-                        'A short documentary about a church that has never been only a church: Judson has hosted dance, theatre, AIDS ministry and decades of protest, and it keeps all of it in its own archive. The film is built from that material and from the person who looks after it.',
-                        '교회이면서 교회로만 있지 않았던 곳, 저드슨. 춤과 연극, 에이즈 사역, 수십 년의 시위가 이 안에서 벌어졌고 그 전부가 교회의 아카이브에 남아 있습니다. 영상은 그 자료와, 자료를 지키는 사람으로 만들었습니다.'
+                        'A church that documents itself this carefully is making an argument about what it is. I wanted to put that argument on screen.',
+                        '이렇게 꼼꼼하게 자신을 기록해 온 교회는 “우리가 무엇인지”를 계속 말해 왔습니다. 그걸 영상으로 옮기고 싶었습니다.'
                     )
                 ]
             },
             {
-                label: bi('( What I did )', '( 맡은 일 )'),
-                body: [
+                label: bi('How', '어떻게'),
+                lines: [
                     bi(
-                        'With the group I wrote the research dossier and the interview questions, recorded the archivist interview and the B-roll, and assembled the cut with footage from the church’s own archive. Sixty-five percent of the piece: planning, production, camera, sound.',
-                        '그룹과 함께 리서치 자료집과 인터뷰 질문지를 썼습니다. 아키비스트 인터뷰와 B-롤은 제가 촬영·녹음했고, 교회 아카이브 자료까지 모아 편집을 맡았습니다. 기획·제작·촬영·녹음까지 65%를 담당했습니다.'
+                        'I recorded the archivist interview and the B-roll myself, and assembled the cut with footage from the church’s own archive.',
+                        '교회 아키비스트 인터뷰와 B-롤을 직접 촬영하고 녹음했습니다. 교회가 보관한 아카이브 영상까지 모아 편집했습니다.'
                     ),
                     bi(
-                        'What the archive taught me: a church that documents itself this carefully is making an argument about what it is. The edit is only the last place that argument becomes visible.',
-                        '아카이브를 뒤지며 알게 된 건, 이렇게 꼼꼼하게 자신을 기록해 온 교회가 “우리가 무엇인지”를 계속 주장해 왔다는 점입니다. 편집은 그 주장이 마지막으로 눈에 보이는 자리였습니다.'
+                        'The research dossier and the interview questions I wrote with the group.',
+                        '리서치 자료집과 인터뷰 질문지는 팀과 함께 썼습니다.'
+                    )
+                ]
+            },
+            {
+                label: bi('Result', '결과'),
+                lines: [
+                    bi(
+                        'Sixty-five percent of the piece: planning, production, camera, sound.',
+                        '기획·제작·촬영·녹음까지 65%를 맡아 완성했습니다.'
                     )
                 ]
             }
@@ -223,13 +285,17 @@ export const projects: Project[] = [
     {
         slug: 'love-factory',
         index: '03',
-        title: bi('LOVE FACTORY', '러브 팩토리'),
-        roleLine: bi('Spec MD package — concept, art direction, AI image & music', '가상 MD 패키지 — 기획 · 아트디렉팅 · AI 생성'),
+        title: bi('LOVE FACTORY', 'LOVE FACTORY'),
+        roleLine: bi('Spec fandom MD package · fictional artist · 2026', '가상 아티스트 MD 패키지 · 2026'),
         year: '2026',
         summary: bi(
-            'A first merchandise line for a hypothetical 2026 rookie: one key visual, a package system, three city editions, a teaser and a theme.',
-            '2026년에 데뷔한다고 가정한 신인의 첫 MD. 키비주얼 하나에서 시작해 패키지 시스템, 세 도시 에디션, 티저와 테마곡까지.'
+            'A first merchandise line for a hypothetical 2026 rookie: one key visual, three city editions, a teaser and a theme.',
+            '2026년에 데뷔하는 신인을 가정하고 만든 첫 MD. 키비주얼 하나에서 세 도시 에디션과 티저, 테마곡까지.'
         ),
+        facts: [
+            bi('Concept · Art direction · Image & music generation', '기획 · 아트디렉팅 · 이미지·음악 생성'),
+            bi('Made with AI', 'AI 제작')
+        ],
         cover: '/images/lovefactory/keyvisual.webp',
         coverAlt: bi(
             'A grey linen-wrapped package box with an embossed LOVE FACTORY mark, photographed on a dark surface',
@@ -238,7 +304,7 @@ export const projects: Project[] = [
         coverRatio: 'land',
         lead: bi(
             'A spec project, not a client one: I invented a rookie and gave them the thing every fandom wants on day one — a first package that looks like the label designed it.',
-            '의뢰받은 일이 아니라 제가 시작한 스펙 작업입니다. 없던 신인을 하나 만들고, 팬덤이 데뷔 첫날부터 갖고 싶어 할 것을 만들어 줬습니다. 레이블이 직접 디자인한 것처럼 보이는 첫 패키지.'
+            '의뢰받은 일이 아니라 제가 시작한 스펙 작업입니다. 없던 신인을 하나 만들고, 팬덤이 데뷔 첫날부터 갖고 싶어 할 첫 패키지를 만들었습니다. 레이블이 직접 디자인한 것처럼 보이는 패키지요.'
         ),
         meta: [
             { label: bi('Year', '연도'), value: bi('2026', '2026') },
@@ -249,31 +315,39 @@ export const projects: Project[] = [
                 value: bi('Key visual, 3 editions, teaser, 30s theme', '키비주얼 · 3개 에디션 · 티저 · 30초 테마')
             }
         ],
-        sections: [
+        blocks: [
             {
-                label: bi('( What it is )', '( 개요 )'),
-                body: [
+                label: bi('Why', '왜'),
+                lines: [
                     bi(
-                        'Grey linen box, embossed mark, film keyring, photocard set, a Seoul edition and a Bangkok edition — the grammar of a first package, made whole so it could be judged as one object rather than a mood board.',
-                        '회색 리넨 박스, 음각 로고, 필름 키링, 포토카드. 서울판과 방콕판까지. 무드보드가 아니라 하나의 물건으로 보이도록, 첫 패키지의 문법을 끝까지 밀어붙였습니다.'
+                        'Most spec packaging is a mood board. I wanted one object you could judge as a package: the same box, the same paper, the same three greys.',
+                        '스펙 패키지는 대개 무드보드에서 끝납니다. 무드보드가 아니라 하나의 물건으로 보이게, 첫 패키지의 문법을 끝까지 밀어붙였습니다.'
                     )
                 ]
             },
             {
-                label: bi('( How it was made )', '( 만든 방식 )'),
-                body: [
+                label: bi('How', '어떻게'),
+                lines: [
                     bi(
-                        'The rule was one visual language and no wandering. A single key visual decided the palette, the type and the props, and every piece was cut from it. The set stays believable because it stays boring in the right places: the same emboss, the same paper, the same three greys.',
-                        '규칙은 하나였습니다. 시각 언어 하나, 끝까지 흔들리지 않기. 키비주얼 하나가 팔레트와 서체, 소품을 정했고 모든 결과물은 거기서 잘라 나왔습니다. 세트가 그럴듯해 보이는 건 맞아야 할 곳에서 적당히 지루하기 때문입니다. 같은 음각, 같은 종이, 같은 세 가지 회색.'
+                        'The rule was one visual language and no wandering. A single key visual decided the palette, the type and the props, and every piece was cut from it.',
+                        '규칙은 하나였습니다. 시각 언어 하나, 끝까지 흔들리지 않기. 키비주얼 하나가 팔레트와 서체, 소품을 정했고 모든 결과물은 거기서 잘라 나왔습니다.'
+                    ),
+                    bi(
+                        'Grey linen box, embossed mark, film keyring, photocards, a Seoul edition and a Bangkok edition.',
+                        '회색 리넨 박스, 음각 로고, 필름 키링, 포토카드. 서울판과 방콕판까지 같은 규칙으로 만들었습니다.'
                     )
                 ]
             },
             {
-                label: bi('( What is generated )', '( AI가 한 일 )'),
-                body: [
+                label: bi('Made with AI', 'AI가 한 일'),
+                lines: [
                     bi(
-                        'All images, the theme and the teaser were generated with AI, then art-directed, retouched and assembled by hand. Nothing here uses a real artist, a real label or a real logo.',
-                        '이미지와 테마, 티저는 모두 AI로 생성한 뒤 직접 아트디렉팅하고 보정해 조립했습니다. 실제 아티스트나 레이블, 로고는 쓰지 않았습니다.'
+                        'Every image, the theme and the teaser were generated with AI, then art-directed, retouched and assembled by hand.',
+                        '이미지와 테마, 티저는 모두 AI로 생성한 뒤 직접 아트디렉팅하고 보정해 조립했습니다.'
+                    ),
+                    bi(
+                        'No real artist, label or logo appears anywhere in the set.',
+                        '실제 아티스트나 레이블, 로고는 쓰지 않았습니다.'
                     )
                 ]
             }
@@ -327,13 +401,17 @@ export const projects: Project[] = [
     {
         slug: 'emu-war',
         index: '04',
-        title: bi('The Great Emu War (1932)', '위대한 에뮤 전쟁 (1932)'),
-        roleLine: bi('AI history short — episode 01, 60 seconds', 'AI 역사 숏폼 — 에피소드 01, 60초'),
+        title: bi('The Great Emu War (1932)', 'The Great Emu War (1932)'),
+        roleLine: bi('AI history short · episode 01 · 60 seconds', 'AI 역사 숏폼 · 에피소드 01 · 60초'),
         year: '2026',
         summary: bi(
             'In 1932 Australia sent soldiers with machine guns against twenty thousand emus. The emus won. Sixty seconds, drawn flat.',
             '1932년, 호주는 기관총을 든 군인을 2만 마리 에뮤에게 보냈습니다. 에뮤가 이겼습니다. 60초, 납작한 그림으로.'
         ),
+        facts: [
+            bi('Concept · Style lock · Generation · Edit', '기획 · 스타일 설계 · 생성 · 편집'),
+            bi('Made with AI', 'AI 제작')
+        ],
         cover: '/images/emu/still-3.webp',
         coverAlt: bi(
             'Flat 2D cartoon of two soldiers with a machine gun facing three emus on a red-dirt plain',
@@ -342,7 +420,7 @@ export const projects: Project[] = [
         coverRatio: 'tall',
         lead: bi(
             'Episode one of a history channel that tells true stories that sound made up. The absurdity is in the facts, so the drawing stays flat and the voice stays calm.',
-            '있을 수 없는 일처럼 들리지만 실제로 있었던 일만 다루는 역사 채널의 첫 에피소드. 웃긴 건 사실 쪽이니까, 그림은 납작하게 두고 목소리는 담담하게.'
+            '있을 수 없는 일처럼 들리지만 실제로 있었던 일만 다루는 역사 숏폼의 첫 에피소드입니다. 웃긴 건 사실 쪽이니까, 그림은 납작하게 두고 목소리는 담담하게 했습니다.'
         ),
         meta: [
             { label: bi('Year', '연도'), value: bi('2026', '2026') },
@@ -350,26 +428,39 @@ export const projects: Project[] = [
             { label: bi('Role', '역할'), value: bi('Concept · Style lock · Generation · Edit', '기획 · 스타일 설계 · 생성 · 편집') },
             { label: bi('Output', '결과물'), value: bi('6 scenes, character sheets, original score', '6개 장면 · 캐릭터 시트 · 오리지널 스코어') }
         ],
-        sections: [
+        blocks: [
             {
-                label: bi('( What it is )', '( 개요 )'),
-                body: [
+                label: bi('Why', '왜'),
+                lines: [
                     bi(
-                        'Australia really did deploy soldiers with Lewis guns against emus in 1932, and really did lose. A sixty-second vertical film tells it in the register of a nature documentary that has given up.',
-                        '호주는 1932년 실제로 루이스 기관총을 든 병력을 에뮤에게 투입했고, 실제로 졌습니다. 60초짜리 세로 영상이 체념한 자연 다큐멘터리의 어조로 그 일을 전합니다.'
+                        'The premise of the series: true events that sound invented. 1932 Australia really did deploy soldiers with Lewis guns against emus, and really did lose.',
+                        '실제로 있었던 일이 가장 웃기다는 걸 보여주는 시리즈를 만들고 있었습니다. 1화로 이 사건을 골랐습니다. 호주는 정말로 기관총을 들고 나갔고, 정말로 졌습니다.'
                     )
                 ]
             },
             {
-                label: bi('( How it was made )', '( 만든 방식 )'),
-                body: [
+                label: bi('How', '어떻게'),
+                lines: [
                     bi(
-                        'I locked the look first — a flat 2D palette, one line weight, a fixed set of characters — then built six scenes to that lock so the film reads as one piece rather than six separate generations. The score was generated and cut to the edit.',
-                        '먼저 룩을 고정했습니다. 플랫한 2D 팔레트, 선 굵기 하나, 정해진 캐릭터. 그다음 여섯 장면을 그 규칙 안에서 만들었습니다. 여섯 번 따로 생성한 게 아니라 한 편처럼 보이도록. 스코어는 생성한 뒤 편집에 맞춰 잘랐습니다.'
+                        'I locked the look first — a flat 2D palette, one line weight, a fixed set of characters — then built six scenes inside that lock.',
+                        '플랫한 2D 팔레트, 선 굵기 하나, 정해진 캐릭터로 룩을 먼저 고정하고, 그 규칙 안에서 여섯 장면을 만들었습니다.'
                     ),
                     bi(
-                        'The joke only works if nobody winks. So the soldiers keep their stiff little faces, the emus keep winning, and the narrator never once says the word “absurd”.',
-                        '아무도 웃음을 짓지 않아야 이 농담이 삽니다. 그래서 군인들은 굳은 얼굴을 지키고, 에뮤는 계속 이기고, 내레이션은 끝까지 “황당하다”고 말하지 않습니다.'
+                        'So it reads as one film rather than six separate generations. The score was generated and cut to the edit.',
+                        '여섯 번 따로 생성한 게 아니라 한 편처럼 이어지도록. 스코어는 생성한 뒤 편집에 맞춰 잘랐습니다.'
+                    ),
+                    bi(
+                        'The joke only works if nobody winks: the narrator never once says the word “absurd”.',
+                        '아무도 웃음을 짓지 않아야 이 농담이 삽니다. 내레이션은 끝까지 “황당하다”고 말하지 않습니다.'
+                    )
+                ]
+            },
+            {
+                label: bi('Made with AI', 'AI가 한 일'),
+                lines: [
+                    bi(
+                        'Images, animation and score were generated with AI. Style lock, direction, edit and subtitles by hand.',
+                        '이미지와 애니메이션, 스코어는 AI로 생성했습니다. 스타일 설계와 연출, 편집, 자막은 직접 했습니다.'
                     )
                 ]
             }
@@ -411,13 +502,17 @@ export const projects: Project[] = [
     {
         slug: 'the-dance',
         index: '05',
-        title: bi('The Dance', '더 댄스'),
-        roleLine: bi('Feature documentary — archival assistant to Prof. Rachel Myers', '장편 다큐멘터리 — 아카이브 어시스턴트'),
+        title: bi('The Dance', 'The Dance'),
+        roleLine: bi('Feature documentary · archive research · 2026.01—10', '장편 다큐멘터리 아카이브 · 2026.01—10'),
         year: '2026',
         summary: bi(
-            'Finding the footage a documentary will be built from, and building the sheet that lets the edit find it again.',
+            'Finding the footage a documentary will be built from, and keeping the sheet that lets the edit find it again.',
             '다큐멘터리가 딛고 설 영상을 찾고, 편집팀이 그 영상을 다시 꺼내 쓸 수 있게 정리합니다.'
         ),
+        facts: [
+            bi('Archive research · database · shoot tracking', '아카이브 리서치 · DB 구축 · 촬영 트래킹'),
+            bi('60%', '60%')
+        ],
         cover: '/images/dance/sheet.webp',
         coverAlt: bi(
             'A production research spreadsheet: timecodes, source links, what is said and what is seen, row after row',
@@ -427,7 +522,7 @@ export const projects: Project[] = [
         noHero: true,
         lead: bi(
             'A feature documentary in production, directed by Prof. Rachel Myers. My part is the archive: what exists, where it lives, whether we can use it, and where in the film it belongs.',
-            '제작 중인 장편 다큐멘터리. Rachel Myers 교수가 연출합니다. 제 몫은 아카이브입니다. 무엇이 있는지, 어디에 있는지, 쓸 수 있는지, 영상 어디에 놓일지.'
+            '제작 중인 장편 다큐멘터리입니다. Rachel Myers 교수가 연출하고, 제 몫은 아카이브입니다. 무엇이 있는지, 어디에 있는지, 쓸 수 있는지, 영상 어디에 놓일지.'
         ),
         meta: [
             { label: bi('Period', '기간'), value: bi('2026.01 — 2026.10', '2026.01 — 2026.10') },
@@ -435,26 +530,34 @@ export const projects: Project[] = [
             { label: bi('Role', '역할'), value: bi('Archive research · database · shoot tracking', '아카이브 리서치 · DB 구축 · 촬영 데이터 트래킹') },
             { label: bi('Contribution', '기여'), value: bi('60%', '60%') }
         ],
-        sections: [
+        blocks: [
             {
-                label: bi('( What it is )', '( 개요 )'),
-                body: [
+                label: bi('What I do', '하는 일'),
+                lines: [
                     bi(
-                        'A documentary that depends on material shot long before anyone knew it would be needed: interviews, performances, news, home footage, scattered across libraries, archives and dead links.',
-                        '필요해질 줄 알기 훨씬 전에 찍힌 자료로 만드는 다큐멘터리입니다. 인터뷰, 공연, 뉴스, 홈비디오가 도서관과 아카이브, 이미 끊긴 링크 사이에 흩어져 있습니다.'
+                        'I visit media libraries in New York to screen material and check rights and condition.',
+                        '뉴욕 미디어 라이브러리를 직접 돌며 자료를 보고, 권리와 상태를 확인합니다.'
+                    ),
+                    bi(
+                        'I capture and catalogue what we keep: one sheet per subject, with timecode, source, what is said and what is seen.',
+                        '남길 것만 캡처해 인물마다 시트 한 장으로 정리합니다. 타임코드, 출처, 무슨 말이 나오고 화면에 무엇이 보이는지.'
+                    ),
+                    bi(
+                        'I track what we shoot, and judge what to chase next.',
+                        '촬영분도 트래킹하고, 다음에 무엇을 더 찾아야 할지 판단합니다.'
                     )
                 ]
             },
             {
-                label: bi('( What I did )', '( 맡은 일 )'),
-                body: [
+                label: bi('Why it matters', '왜 중요한가'),
+                lines: [
                     bi(
-                        'I visit media libraries in New York to screen material and check rights and condition, capture and catalogue what we keep, and maintain the research database — one sheet per subject, with timecode, source, what is said and what is seen — so the edit can pull a clip without asking me.',
-                        '뉴욕 미디어 라이브러리를 직접 돌며 자료를 보고, 권리와 상태를 확인합니다. 남길 것만 캡처해 목록으로 만들고, 리서치 데이터베이스를 관리합니다. 인물마다 시트 한 장에 타임코드와 출처, 무슨 말이 나오고 화면에 무엇이 보이는지 적어 둡니다. 편집팀이 제게 묻지 않아도 클립을 바로 꺼내 쓸 수 있게요.'
+                        'The edit has to pull a clip without asking me. That is the whole test of the sheet.',
+                        '편집팀이 저에게 묻지 않고 클립을 바로 꺼내 쓸 수 있어야 합니다. 시트는 그걸로 판가름납니다.'
                     ),
                     bi(
-                        'I also track what we shoot and judge, editorially, what to chase next. That judgment is the part I did not expect: deciding which of forty fragments actually carries the film is a directing question wearing a spreadsheet.',
-                        '촬영분도 트래킹하고, 다음에 뭘 더 찾아야 할지 편집자 눈으로 판단합니다. 이건 예상하지 못한 부분이었습니다. 마흔 개의 파편 중 어느 것이 영화를 끌고 가는지 고르는 일은, 스프레드시트를 쓴 연출이었습니다.'
+                        'Deciding which of forty fragments carries the film is a directing question wearing a spreadsheet.',
+                        '마흔 개의 파편 중 어느 것이 영화를 끌고 가는지 고르는 일은, 스프레드시트를 쓴 연출이었습니다.'
                     )
                 ]
             }
@@ -479,46 +582,25 @@ export const projectBySlug = (slug: string) => projects.find((p) => p.slug === s
 
 export const about = {
     label: bi('( About )', '( 소개 )'),
-    statement: bi(
-        'Theatre taught me how to watch. The camera gave me something to do about it.',
-        '연극에서 보는 법을 배웠습니다. 카메라는 그 시선으로 할 수 있는 일을 줬습니다.'
-    ),
+    statement: bi('I studied theatre. I tell stories with a camera.', '연극을 전공하고 카메라로 이야기합니다.'),
     portraitAlt: bi('Joyce Hayon Kim, photographed outside a shuttered shopfront in Seoul', '서울의 닫힌 상점 앞에서 촬영한 김하연'),
     paragraphs: [
         bi(
-            'I’m Joyce — 김하연 — a video maker and content planner finishing a BFA in Theatre Studies at NYU Tisch. I grew up between Seoul and Oregon, so moving a story from one language into another is the part of the work I’m least afraid of.',
-            '뉴욕대 티시에서 연극학을 전공하고 있고, 영상을 만들고 콘텐츠를 기획합니다. 서울과 미국 오리건을 오가며 자랐습니다. 그래서 이야기를 한 언어에서 다른 언어로 옮기는 일은 그다지 무섭지 않습니다.'
+            'I’m Joyce — 김하연 — finishing a BFA in Theatre Studies at NYU Tisch in December 2026, and spending this fall at Yonsei University studying media and communication. I grew up between Seoul and Oregon, so moving a story from one language into the other is the part of the work I’m least afraid of.',
+            '뉴욕대 티시에서 연극학을 전공하고 2026년 12월에 졸업합니다. 지금은 연세대에서 언론영상을 공부하고 있습니다. 서울과 미국 오리건을 오가며 자라서, 한국어와 영어 사이에서 이야기를 옮기는 일이 익숙합니다.'
         ),
         bi(
             'Most of what I make is short: a minute on a National Theater of Korea performance, a studio-day episode for my department’s TikTok, sixty seconds on a war Australia lost to birds. I plan, shoot, edit and subtitle those alone, which means I know what a cut costs before I promise it.',
-            '주로 만드는 건 짧은 영상입니다. 국립극장 공연 1분, 학과 공식 틱톡의 스튜디오 데이, 호주가 새한테 진 전쟁 60초. 기획부터 촬영, 편집, 자막까지 혼자 하다 보니, 약속하기 전에 한 컷에 뭐가 드는지부터 압니다.'
+            '주로 만드는 건 1분 안팎의 짧은 영상입니다. 국립극장 공연 리뷰와 백스테이지 투어, 학과 공식 틱톡의 〈Life After 9–5: Studio Day〉, 60초 역사 숏폼까지 모두 기획부터 촬영, 편집, 자막까지 혼자 했습니다.'
         ),
         bi(
-            'The other half of my work is archival. For a feature documentary I go into libraries, screen material, check what can be used, and keep the sheet the edit depends on. It taught me that the story is usually decided at the sourcing stage, not in the edit.',
-            '나머지 절반은 아카이브입니다. 장편 다큐멘터리 때문에 뉴욕 도서관에 들어가 자료를 보고, 쓸 수 있는지 따지고, 편집팀이 기대는 시트를 관리합니다. 이야기는 편집실이 아니라 자료를 고르는 자리에서 정해진다는 걸 그때 배웠습니다.'
+            'The other half is archival. For a feature documentary I go into New York’s media libraries, screen material, check what can be used, and keep the sheet the edit depends on. It taught me that the story is usually decided at the sourcing stage, not in the edit.',
+            '나머지 절반은 아카이브입니다. 장편 다큐멘터리를 위해 뉴욕 도서관을 돌며 자료를 고르고, 편집팀이 쓰는 리서치 시트를 관리합니다. 이야기는 편집실이 아니라 자료를 고르는 자리에서 정해진다는 걸 그때 배웠습니다.'
         ),
         bi(
             'I’d like to keep working where those two meet: content that an institution or an artist puts their name on, carried from the first idea to the subtitle file by one person who knows where every piece came from.',
-            '앞으로도 그 둘이 만나는 자리에서 일하고 싶습니다. 기관이나 아티스트가 이름을 걸고 내보내는 콘텐츠를, 모든 조각이 어디서 왔는지 아는 사람이 아이디어부터 자막 파일까지 끝까지 들고 가는 일.'
+            '앞으로도 그 둘이 만나는 자리에서 일하고 싶습니다. 기관이나 아티스트가 이름을 걸고 내보내는 콘텐츠를 처음부터 끝까지 맡는 일.'
         )
-    ],
-    strengths: [
-        {
-            title: bi('End to end, alone', '혼자서 끝까지'),
-            body: bi('Planning, shooting, editing and subtitling a piece without a crew — and saying so when it needs one.', '기획·촬영·편집·자막을 혼자 끝냅니다. 팀이 필요한 순간은 먼저 말합니다.')
-        },
-        {
-            title: bi('Official channels', '공식 채널'),
-            body: bi('Work published on the National Theater of Korea’s site and on NYU Tisch Drama’s official TikTok.', '국립극장 공식 홈페이지와 NYU 티시 드라마 공식 틱톡에 걸린 작업.')
-        },
-        {
-            title: bi('Korean and English', '한국어와 영어'),
-            body: bi('Interviews, subtitles and live interpretation between the two — including on a musical’s production team.', '두 언어 사이의 인터뷰와 자막, 현장 통역. 뮤지컬 제작팀 현장까지.')
-        },
-        {
-            title: bi('Archive research', '아카이브 리서치'),
-            body: bi('Sourcing, rights checks and a database that a production can actually work from.', '자료 조사와 권리 확인, 제작팀이 실제로 쓰는 데이터베이스.')
-        }
     ],
     education: [
         {
@@ -537,7 +619,7 @@ export const about = {
             body: bi('GPA 3.98 · National Honor Society · Rotary Interact', 'GPA 3.98 · National Honor Society · Rotary Interact')
         }
     ],
-    tools: 'CapCut · Final Cut Pro · Premiere Pro · Photoshop · Illustrator · Canva · Figma · Max/MSP',
+    tools: 'CapCut · Final Cut Pro · Photoshop · Illustrator · Canva · Figma · Max/MSP',
     languages: bi('Korean (native) · English (native level)', '한국어 (원어민) · 영어 (원어민 수준)')
 };
 
@@ -570,7 +652,7 @@ export const experience: { group: Bi; entries: Entry[] }[] = [
             {
                 date: '2026.08',
                 role: bi('Co-creator', '공동 제작'),
-                org: bi('“Walking into Nostalgia” — immersive media performance, with Milla, Winnie & Holly · New York', '〈노스탤지어 속으로 걷다〉 — 몰입형 미디어 퍼포먼스, Milla·Winnie·Holly와 공동 제작 · 뉴욕'),
+                org: bi('“Walking into Nostalgia” — immersive media performance, with Milla, Winnie & Holly · New York', '〈Walking into Nostalgia〉 — 몰입형 미디어 퍼포먼스, Milla·Winnie·Holly와 공동 제작 · 뉴욕'),
                 note: bi('Max/MSP 100%', 'Max/MSP 100%'),
                 detail: bi(
                     'Co-created an immersive performance combining aerial contortion, operatic voice and archival film from four cultural traditions; designed the sound and coded the live interaction in Max/MSP.',
@@ -590,7 +672,7 @@ export const experience: { group: Bi; entries: Entry[] }[] = [
             {
                 date: '2025',
                 role: bi('Documentary — planning, production, camera, sound', '다큐멘터리 — 기획 · 제작 · 촬영 · 녹음'),
-                org: bi('“A Portrait of Judson Memorial Church” — NYU Tisch group project · New York', '〈저드슨 메모리얼 교회 초상〉 — NYU 티시 그룹 프로젝트 · 뉴욕'),
+                org: bi('“A Portrait of Judson Memorial Church” — NYU Tisch group project · New York', '〈A Portrait of Judson Memorial Church〉 — NYU 티시 그룹 프로젝트 · 뉴욕'),
                 note: bi('65%', '65%'),
                 detail: bi(
                     'Wrote the research dossier and interview questions, recorded the archivist interview and B-roll, and assembled the cut with the church’s archival footage.',
@@ -666,9 +748,9 @@ export const experience: { group: Bi; entries: Entry[] }[] = [
                 )
             },
             {
-                date: '2022.05 — 2024.08',
+                date: '2022 — 2023',
                 role: bi('Secretary of Design', '디자인 담당'),
-                org: bi('Project Baby Love · Eugene, OR', '프로젝트 베이비 러브 · 미국 오리건'),
+                org: bi('Project Baby Love · Eugene, OR', 'Project Baby Love · 미국 오리건'),
                 detail: bi(
                     'Designed social media assets, catalogues and magazines in Photoshop; kept branding consistent across print and digital, and trained new staff.',
                     'Photoshop으로 SNS 콘텐츠와 카탈로그, 매거진을 디자인했습니다. 인쇄와 디지털의 브랜딩을 맞췄고, 새 스태프를 가르쳤습니다.'

@@ -1,30 +1,48 @@
 import Link from 'next/link';
 import Layout from '@/components/Layout';
-import { hero, projects } from '@/data/content';
+import { hero, projects, strengths } from '@/data/content';
 import { B } from '@/lib/i18n';
 
 export default function Home() {
     return (
         <Layout>
             <section className="hero shell page-fade">
-                <div className="hero-figure">
-                    <img
-                        className="hero-portrait"
-                        src="/images/portrait.webp"
-                        width={600}
-                        height={750}
-                        alt="Joyce Hayon Kim, photographed in Seoul"
-                    />
+                <div className="hero-top">
+                    <div className="hero-text">
+                        <p className="hero-kicker label">
+                            <B v={hero.kicker} />
+                        </p>
+                        <h1 className="statement">
+                            <B v={hero.statement[0]} />
+                            <B v={hero.statement[1]} />
+                        </h1>
+                        <p className="hero-label label">
+                            <B v={hero.label} />
+                        </p>
+                    </div>
+                    <div className="hero-figure">
+                        <img
+                            className="hero-portrait"
+                            src="/images/portrait.webp"
+                            width={600}
+                            height={750}
+                            alt="Joyce Hayon Kim, photographed in Seoul"
+                        />
+                    </div>
                 </div>
-                <div className="hero-foot">
-                    <p className="statement">
-                        <B v={hero.statement[0]} />
-                        <B v={hero.statement[1]} />
-                    </p>
-                    <p className="hero-label label">
-                        <B v={hero.label} />
-                    </p>
-                </div>
+
+                <ul className="strength-strip">
+                    {strengths.map((s) => (
+                        <li key={s.title.en}>
+                            <span className="ss-title">
+                                <B v={s.title} />
+                            </span>
+                            <span className="ss-line">
+                                <B v={s.line} />
+                            </span>
+                        </li>
+                    ))}
+                </ul>
             </section>
 
             <section className="work shell" id="work">
@@ -57,9 +75,16 @@ export default function Home() {
                                             </Link>
                                         </h3>
                                         <span className="work-role">
-                                            <B v={p.roleLine} /> · {p.year}
+                                            <B v={p.roleLine} />
                                         </span>
                                     </div>
+                                    <ul className="work-facts">
+                                        {p.facts.map((f) => (
+                                            <li key={f.en}>
+                                                <B v={f} />
+                                            </li>
+                                        ))}
+                                    </ul>
                                     <p className="work-sum">
                                         <B v={p.summary} />
                                     </p>
