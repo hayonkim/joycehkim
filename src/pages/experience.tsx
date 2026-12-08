@@ -10,8 +10,8 @@ const education = [
     },
     {
         date: '2026 Fall',
-        role: 'Exchange semester',
-        org: 'Yonsei University · Seoul',
+        role: 'Exchange semester — GLOBEX',
+        org: 'Yonsei University, Media & Communication · Seoul',
         detail: 'Study-away semester in Seoul, taken alongside the National Theater press corps and documentary archive work.',
     },
 ];
@@ -112,7 +112,8 @@ export default function Experience() {
                         ))}
                     </div>
                     <p className="mono" style={{ marginTop: 26, color: 'var(--muted-ink)' }}>
-                        Tools — Adobe Photoshop · video editing · Max/MSP · Google Workspace · AI image / video / music
+                        Tools — Adobe Photoshop · Illustrator · Premiere Pro · Final Cut · CapCut · Figma · Canva ·
+                        Max/MSP · AI image / video / music
                     </p>
                 </div>
             </section>

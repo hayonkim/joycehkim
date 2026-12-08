@@ -106,10 +106,10 @@ export const experience: { group: string; groupKo: string; items: ExperienceItem
                 date: '2026',
                 role: 'Co-creator',
                 org: 'Immersive media performance — with Milla, Winnie, Holly · New York',
-                detail: 'Built an interactive performance on Max/MSP combining aerial contortion, operatic voice and archival film from four cultural traditions, around the idea of “walking into nostalgia.”',
+                detail: 'Built an interactive performance, <Walking into Nostalgia>, on Max/MSP combining aerial contortion, operatic voice and archival film from four cultural traditions.',
             },
             {
-                date: '2025 —',
+                date: '2025.08 — 12',
                 role: 'Assistant Director',
                 org: '“Blue Blind” · New York',
                 detail: 'Coordinates rehearsal schedules, production reports and communication across cast and creative departments; supports blocking, table work and rehearsal-room management; tracks props and run-of-show needs through live production.',
@@ -130,13 +130,13 @@ export const experience: { group: string; groupKo: string; items: ExperienceItem
                 date: '2026.08 — 12',
                 role: 'Youth Press Corps, 4th class — video track',
                 org: 'National Theater of Korea (N-TALK) · Seoul',
-                detail: 'Selected as an official youth reporter: covers performances, festivals and exhibitions, producing short-form video and editorial content for a Gen MZ audience; monthly planning meetings and assigned coverage.',
+                detail: 'Selected as an official youth reporter: covers performances, festivals and exhibitions, producing one-minute short-form video and editorial content for YouTube Shorts and the theater’s own channels.',
             },
             {
                 date: '2024 — 2026',
                 role: 'Social Media Assistant',
                 org: 'NYU Tisch Drama · New York',
-                detail: 'Produces short-form video for departmental platforms from concept through shoot and edit, and works with communications staff to keep branding consistent across channels.',
+                detail: 'Produces short-form video for the department’s official TikTok (@meettischdrama) from concept through shoot and edit — appearing on camera as “Arts Rep Joyce” — and works with communications staff to keep branding consistent across channels.',
             },
             {
                 date: '2026.08',
@@ -155,6 +155,12 @@ export const experience: { group: string; groupKo: string; items: ExperienceItem
                 role: 'English Instructor',
                 org: 'Sehan Academy · Seoul',
                 detail: 'Taught argumentative writing to international high-school students and gave detailed editorial feedback on drafts.',
+            },
+            {
+                date: '2023.04 — 10',
+                role: 'English Instructor',
+                org: 'Trophy 9 English Academy · Gyeonggi',
+                detail: 'Developed English curricula for elementary students and tracked their progress.',
             },
             {
                 date: '2022.05 — 2024.08',
