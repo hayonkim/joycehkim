@@ -70,7 +70,12 @@ export default function Layout({ children, title, description, path, image = '/o
 
                     <div className="head-actions">
                         <LangSwitch />
-                        <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
+                        <a
+                            className="head-li"
+                            href={site.linkedin}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
                             LinkedIn
                         </a>
                         <a className="head-contact" href="#contact">

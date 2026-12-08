@@ -327,7 +327,7 @@ html[data-lang='ko'] .alt-line .t-ko {
         grid-row: 1;
         gap: 14px;
     }
-    .head-actions .head-contact {
+    .head-actions .head-li {
         display: none;
     }
     .nav {
@@ -410,7 +410,7 @@ html[data-lang='ko'] .alt-line .t-ko {
     }
     .statement {
         max-width: 100%;
-        font-size: clamp(20px, 5.6vw, 27px);
+        font-size: clamp(19px, 5.1vw, 25px);
     }
     .hero-label {
         order: -1;
