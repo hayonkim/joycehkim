@@ -48,6 +48,20 @@ export default function Experience() {
                                             <B v={e.note} />
                                         </span>
                                     ) : null}
+                                    {e.links && e.links.length > 0 ? (
+                                        <span className="exp-links">
+                                            {e.links.map((l) => (
+                                                <a
+                                                    key={l.href}
+                                                    href={l.href}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    <B v={l.label} /> ↗
+                                                </a>
+                                            ))}
+                                        </span>
+                                    ) : null}
                                 </div>
                                 <p className="exp-detail">
                                     <B v={e.detail} />

@@ -638,6 +638,9 @@ html[data-lang='ko'] .alt-line .t-ko {
 
 .case-link {
     margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
 }
 
 .text-link {
@@ -1144,6 +1147,24 @@ html[data-lang='ko'] .alt-line .t-ko {
     font-size: 11.5px;
     color: var(--muted-soft);
     letter-spacing: 0.01em;
+}
+
+.exp-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-top: 8px;
+    font-size: 12.5px;
+}
+
+.exp-links a {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1px;
+}
+
+.exp-links a:hover {
+    border-color: var(--muted);
+    color: var(--muted);
 }
 
 .exp-detail {

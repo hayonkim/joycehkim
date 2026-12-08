@@ -68,16 +68,19 @@ export default function CaseStudy({ project, next }: Props) {
                     ))}
                 </dl>
 
-                {project.link ? (
+                {project.links && project.links.length > 0 ? (
                     <div className="case-link">
-                        <a
-                            className="text-link"
-                            href={project.link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <B v={project.link.label} /> ↗
-                        </a>
+                        {project.links.map((l) => (
+                            <a
+                                className="text-link"
+                                key={l.href}
+                                href={l.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <B v={l.label} /> ↗
+                            </a>
+                        ))}
                     </div>
                 ) : null}
 

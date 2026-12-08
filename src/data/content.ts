@@ -34,6 +34,7 @@ export const hero = {
 };
 
 export type Meta = { label: Bi; value: Bi };
+export type Link = { label: Bi; href: string };
 export type Plate = { src: string; alt: Bi; caption?: Bi; ratio?: 'wide' | 'land' | 'square' | 'tall' | 'sheet' };
 export type Section = { label: Bi; body: Bi[] };
 
@@ -56,7 +57,7 @@ export type Project = {
     plates: Plate[];
     video?: { src: string; poster: string; caption: Bi; vertical?: boolean };
     audio?: { src: string; label: Bi };
-    link?: { label: Bi; href: string };
+    links?: Link[];
     ai?: Bi;
 };
 
@@ -212,10 +213,12 @@ export const projects: Project[] = [
                 ratio: 'land'
             }
         ],
-        link: {
-            label: bi('Watch the short on Google Drive', '구글 드라이브에서 영상 보기'),
-            href: 'https://drive.google.com/file/d/1wx5cIG6v5fv1WNEWQfQlZHW1Umd0gULH/view'
-        }
+        links: [
+            {
+                label: bi('Watch the short — Google Drive', '영상 보기 — 구글 드라이브'),
+                href: 'https://drive.google.com/file/d/1wx5cIG6v5fv1WNEWQfQlZHW1Umd0gULH/view'
+            }
+        ]
     },
     {
         slug: 'love-factory',
@@ -546,6 +549,8 @@ export type Entry = {
     org: Bi;
     note?: Bi;
     detail: Bi;
+    /** outbound work links — one line under the role, in the reader's language */
+    links?: Link[];
 };
 
 export const experience: { group: Bi; entries: Entry[] }[] = [
@@ -602,6 +607,12 @@ export const experience: { group: Bi; entries: Entry[] }[] = [
                 role: bi('Video reporter, 4th Youth Press Corps', '청년기자단 4기 · 영상 트랙'),
                 org: bi('National Theater of Korea (N-TALK) · Seoul', '국립극장 N톡 · 서울'),
                 note: bi('100% solo', '1인 100%'),
+                links: [
+                    {
+                        label: bi('Watch on YouTube Shorts', '유튜브 숏츠로 보기'),
+                        href: 'https://youtube.com/shorts/5Pod8u-uurM?si=ZH_66OQFD_jqwFtk'
+                    }
+                ],
                 detail: bi(
                     'Selected as an official youth reporter: plans, shoots and edits one-minute films on performances and spaces — including a review and a backstage tour of “Sinawi: Double Bill”, both published on the theater’s official website.',
                     '청년기자단 영상 트랙에 선발돼, 공연과 공간을 1분 안팎으로 소개하는 영상을 혼자 기획·촬영·편집합니다. 〈시나위: 더블빌〉 리뷰와 백스테이지 투어 두 편이 국립극장 공식 홈페이지에 실렸습니다.'
@@ -611,6 +622,12 @@ export const experience: { group: Bi; entries: Entry[] }[] = [
                 date: '2024.09 — 2025.09',
                 role: bi('Social Media Assistant', '소셜미디어 어시스턴트'),
                 org: bi('NYU Tisch Drama · New York', 'NYU 티시 드라마 · 뉴욕'),
+                links: [
+                    {
+                        label: bi('Watch on TikTok', '틱톡으로 보기'),
+                        href: 'https://www.tiktok.com/@meettischdrama/video/7434991564125900075'
+                    }
+                ],
                 detail: bi(
                     'Produced short-form video for the department’s official TikTok (@meettischdrama) from concept through shoot and edit, appearing on camera as “Arts Rep Joyce”, and worked with communications staff to keep the channel’s voice consistent.',
                     '학과 공식 틱톡(@meettischdrama)의 숏폼을 기획·촬영·편집하고 ‘Arts Rep Joyce’로 직접 나왔습니다. 커뮤니케이션팀과 채널의 톤을 맞췄습니다.'
