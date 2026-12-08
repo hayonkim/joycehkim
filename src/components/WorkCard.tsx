@@ -14,8 +14,8 @@ export default function WorkCard({ project }: { project: ProjectCard }) {
                         display: 'grid',
                         alignContent: 'space-between',
                         background: '#F3F0EA',
-                        aspectRatio: '4 / 5',
-                        padding: '22px',
+                        aspectRatio: '16 / 10',
+                        padding: '20px 22px',
                         color: '#141414',
                     }}
                 >
@@ -39,8 +39,8 @@ export default function WorkCard({ project }: { project: ProjectCard }) {
                         style={{
                             fontFamily: 'Instrument Serif, serif',
                             fontStyle: 'italic',
-                            fontSize: 'clamp(30px, 3.2vw, 46px)',
-                            lineHeight: 1.05,
+                            fontSize: 'clamp(19px, 1.9vw, 27px)',
+                            lineHeight: 1.1,
                             letterSpacing: '-0.01em',
                         }}
                     >

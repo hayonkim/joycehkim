@@ -103,6 +103,12 @@ export const experience: { group: string; groupKo: string; items: ExperienceItem
                 detail: 'Sources and captures archival footage across formats and eras, visits media libraries and archives to review and verify material, and maintains the structured research database the production works from.',
             },
             {
+                date: '2026',
+                role: 'Co-creator',
+                org: 'Immersive media performance — with Milla, Winnie, Holly · New York',
+                detail: 'Built an interactive performance on Max/MSP combining aerial contortion, operatic voice and archival film from four cultural traditions, around the idea of “walking into nostalgia.”',
+            },
+            {
                 date: '2025 —',
                 role: 'Assistant Director',
                 org: '“Blue Blind” · New York',
@@ -113,12 +119,6 @@ export const experience: { group: string; groupKo: string; items: ExperienceItem
                 role: 'Documentary — Planning, Production, Camera, Sound (65%)',
                 org: '“A Portrait of Judson Memorial Church” · NYU Tisch group project',
                 detail: 'Co-planned and produced a short documentary on Judson Memorial Church; wrote the research dossier and interview questions, recorded the archivist interview and B-roll, and assembled the cut with found footage.',
-            },
-            {
-                date: '2026',
-                role: 'Co-creator',
-                org: 'Immersive media performance — with Milla, Winnie, Holly · New York',
-                detail: 'Built an interactive performance on Max/MSP combining aerial contortion, operatic voice and archival film from four cultural traditions, around the idea of “walking into nostalgia.”',
             },
         ],
     },

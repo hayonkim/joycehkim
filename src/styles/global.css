@@ -1446,6 +1446,26 @@ figure.plain .ai-tag {
     }
 }
 
+@media (max-width: 560px) {
+    .brand {
+        font-size: 10.5px;
+        letter-spacing: 0.1em;
+    }
+
+    .nav {
+        gap: 10px;
+    }
+
+    .nav a {
+        font-size: 9px;
+        letter-spacing: 0.06em;
+    }
+
+    .topbar-inner {
+        gap: 12px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
