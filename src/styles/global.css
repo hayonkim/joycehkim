@@ -594,9 +594,8 @@ html[data-lang='ko'] .alt-line .t-ko {
     color: var(--muted);
 }
 
-.work-facts li + li::before {
-    content: '·';
-    padding: 0 8px;
+.fact-sep {
+    padding-right: 8px;
     color: var(--muted-soft);
 }
 

@@ -79,8 +79,13 @@ export default function Home() {
                                         </span>
                                     </div>
                                     <ul className="work-facts">
-                                        {p.facts.map((f) => (
+                                        {p.facts.map((f, i) => (
                                             <li key={f.en}>
+                                                {i > 0 ? (
+                                                    <span className="fact-sep" aria-hidden="true">
+                                                        ·
+                                                    </span>
+                                                ) : null}
                                                 <B v={f} />
                                             </li>
                                         ))}
