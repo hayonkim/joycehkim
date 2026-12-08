@@ -1,4 +1,5 @@
 import Layout from '@/components/Layout';
+import Reveal from '@/components/Reveal';
 import { experience } from '@/data/content';
 import { B } from '@/lib/i18n';
 
@@ -27,48 +28,50 @@ export default function Experience() {
                 </header>
 
                 {experience.map((group) => (
-                    <section className="exp-group" key={group.group.en}>
-                        <div className="exp-group-head">
-                            <span className="label">
-                                <B v={group.group} />
-                            </span>
-                        </div>
-                        {group.entries.map((e) => (
-                            <div className="exp-row" key={e.role.en + e.date}>
-                                <span className="exp-date mono">{e.date}</span>
-                                <div>
-                                    <h2 className="exp-role">
-                                        <B v={e.role} />
-                                    </h2>
-                                    <p className="exp-org">
-                                        <B v={e.org} />
-                                    </p>
-                                    {e.note ? (
-                                        <span className="exp-note mono">
-                                            <B v={e.note} />
-                                        </span>
-                                    ) : null}
-                                    {e.links && e.links.length > 0 ? (
-                                        <span className="exp-links">
-                                            {e.links.map((l) => (
-                                                <a
-                                                    key={l.href}
-                                                    href={l.href}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                >
-                                                    <B v={l.label} /> ↗
-                                                </a>
-                                            ))}
-                                        </span>
-                                    ) : null}
-                                </div>
-                                <p className="exp-detail">
-                                    <B v={e.detail} />
-                                </p>
+                    <Reveal key={group.group.en}>
+                        <section className="exp-group">
+                            <div className="exp-group-head">
+                                <span className="label">
+                                    <B v={group.group} />
+                                </span>
                             </div>
-                        ))}
-                    </section>
+                            {group.entries.map((e) => (
+                                <div className="exp-row" key={e.role.en + e.date}>
+                                    <span className="exp-date mono">{e.date}</span>
+                                    <div>
+                                        <h2 className="exp-role">
+                                            <B v={e.role} />
+                                        </h2>
+                                        <p className="exp-org">
+                                            <B v={e.org} />
+                                        </p>
+                                        {e.note ? (
+                                            <span className="exp-note mono">
+                                                <B v={e.note} />
+                                            </span>
+                                        ) : null}
+                                        {e.links && e.links.length > 0 ? (
+                                            <span className="exp-links">
+                                                {e.links.map((l) => (
+                                                    <a
+                                                        key={l.href}
+                                                        href={l.href}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                    >
+                                                        <B v={l.label} /> ↗
+                                                    </a>
+                                                ))}
+                                            </span>
+                                        ) : null}
+                                    </div>
+                                    <p className="exp-detail">
+                                        <B v={e.detail} />
+                                    </p>
+                                </div>
+                            ))}
+                        </section>
+                    </Reveal>
                 ))}
             </div>
         </Layout>

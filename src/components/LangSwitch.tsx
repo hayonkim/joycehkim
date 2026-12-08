@@ -1,36 +1,48 @@
+'use client';
+
+import { motion, useReducedMotion } from 'motion/react';
 import { useEffect, useState } from 'react';
+import { applyLang, Lang, readLang } from '@/lib/lang';
 
-type Lang = 'en' | 'ko';
-
-const KEY = 'jhkim-lang';
-
+/** KR / EN switch with a pill that slides between the two (shared layout animation) */
 export default function LangSwitch() {
     const [lang, setLang] = useState<Lang>('en');
+    const reduceMotion = useReducedMotion();
 
     useEffect(() => {
-        const current = document.documentElement.dataset.lang;
-        if (current === 'ko' || current === 'en') setLang(current);
+        setLang(readLang());
     }, []);
 
     const pick = (next: Lang) => {
         setLang(next);
-        document.documentElement.dataset.lang = next;
-        try {
-            window.localStorage.setItem(KEY, next);
-        } catch {
-            /* storage unavailable — the switch still works for this page */
-        }
+        applyLang(next);
     };
 
     return (
         <div className="lang" role="group" aria-label="Language / 언어">
-            <button type="button" onClick={() => pick('ko')} aria-pressed={lang === 'ko'} lang="ko">
-                KR
-            </button>
-            <span aria-hidden="true">/</span>
-            <button type="button" onClick={() => pick('en')} aria-pressed={lang === 'en'}>
-                EN
-            </button>
+            {(['ko', 'en'] as const).map((code) => (
+                <button
+                    key={code}
+                    type="button"
+                    className="lang-btn"
+                    onClick={() => pick(code)}
+                    aria-pressed={lang === code}
+                    lang={code === 'ko' ? 'ko' : undefined}
+                >
+                    {lang === code ? (
+                        <motion.span
+                            layoutId="lang-pill"
+                            className="lang-pill"
+                            transition={
+                                reduceMotion
+                                    ? { duration: 0 }
+                                    : { type: 'spring', stiffness: 520, damping: 38, mass: 0.7 }
+                            }
+                        />
+                    ) : null}
+                    <span className="lang-text">{code === 'ko' ? 'KR' : 'EN'}</span>
+                </button>
+            ))}
         </div>
     );
 }

@@ -2,6 +2,7 @@ import { GetStaticPaths, GetStaticProps } from 'next';
 import Link from 'next/link';
 import AudioPlayer from '@/components/AudioPlayer';
 import Layout from '@/components/Layout';
+import Reveal from '@/components/Reveal';
 import { projects, Project } from '@/data/content';
 import { B } from '@/lib/i18n';
 
@@ -83,42 +84,44 @@ export default function CaseStudy({ project, next }: Props) {
 
                 <div className="case-body">
                     {project.blocks.map((b) => (
-                        <section className="block" key={b.label.en}>
-                            <h2 className="block-label">
-                                <B v={b.label} />
-                            </h2>
-                            <ul className="block-lines">
-                                {b.lines.map((line) => (
-                                    <li key={line.en}>
-                                        <B v={line} />
-                                    </li>
-                                ))}
-                            </ul>
-                        </section>
+                        <Reveal key={b.label.en}>
+                            <section className="block">
+                                <h2 className="block-label">
+                                    <B v={b.label} />
+                                </h2>
+                                <ul className="block-lines">
+                                    {b.lines.map((line) => (
+                                        <li key={line.en}>
+                                            <B v={line} />
+                                        </li>
+                                    ))}
+                                </ul>
+                            </section>
+                        </Reveal>
                     ))}
 
                     {plates.length > 0 ? (
                         <div className="plates">
                             {plates.map((pl, i) => (
-                                <figure className={`plate ${pl.ratio ? `is-${pl.ratio}` : ''}`} key={pl.src}>
-                                    <div className="work-media">
-                                        <img src={pl.src} alt={pl.alt.en} loading="lazy" />
-                                    </div>
-                                    <figcaption className="plate-cap">
-                                        <span className="plate-num mono">
-                                            {String(i + 1).padStart(2, '0')}
-                                        </span>
-                                        {pl.caption ? (
-                                            <p>
-                                                <B v={pl.caption} />
-                                            </p>
-                                        ) : (
-                                            <p className="sr-only">
-                                                <B v={pl.alt} />
-                                            </p>
-                                        )}
-                                    </figcaption>
-                                </figure>
+                                <Reveal key={pl.src}>
+                                    <figure className={`plate ${pl.ratio ? `is-${pl.ratio}` : ''}`}>
+                                        <div className="work-media">
+                                            <img src={pl.src} alt={pl.alt.en} loading="lazy" />
+                                        </div>
+                                        <figcaption className="plate-cap">
+                                            <span className="plate-num mono">{String(i + 1).padStart(2, '0')}</span>
+                                            {pl.caption ? (
+                                                <p>
+                                                    <B v={pl.caption} />
+                                                </p>
+                                            ) : (
+                                                <p className="sr-only">
+                                                    <B v={pl.alt} />
+                                                </p>
+                                            )}
+                                        </figcaption>
+                                    </figure>
+                                </Reveal>
                             ))}
                         </div>
                     ) : null}

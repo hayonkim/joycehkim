@@ -42,9 +42,7 @@ export default function AudioPlayer({ src, label }: { src: string; label: Bi }) 
             <audio ref={ref} src={src} preload="none" />
             <button type="button" onClick={toggle} aria-pressed={playing}>
                 <span className={`mark${playing ? ' is-on' : ''}`} aria-hidden="true" />
-                <span>
-                    {playing ? <B v={{ en: 'Pause', ko: '일시정지' }} /> : <B v={label} />}
-                </span>
+                <span>{playing ? <B v={{ en: 'Pause', ko: '일시정지' }} /> : <B v={label} />}</span>
             </button>
             <span className="bar">
                 <i style={{ width: `${progress}%` }} />

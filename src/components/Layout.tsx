@@ -1,10 +1,9 @@
 import Head from 'next/head';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ReactNode } from 'react';
-import { nav, site } from '@/data/content';
+import DynamicIsland, { IslandSpacer } from '@/components/DynamicIsland';
+import { site } from '@/data/content';
 import { B } from '@/lib/i18n';
-import LangSwitch from './LangSwitch';
 
 type Props = {
     children: ReactNode;
@@ -21,11 +20,6 @@ export default function Layout({ children, title, description, path, image = '/o
     const pageDescription =
         description ||
         'Joyce Hayon Kim (김하연) — content creator working in video, social media and archive research. Short-form and documentary work for the National Theater of Korea, NYU Tisch Drama and independent productions in Seoul and New York.';
-
-    const isCurrent = (href: string) => {
-        if (href.startsWith('/#')) return false;
-        return router.pathname === href || router.pathname.startsWith(href + '/');
-    };
 
     return (
         <>
@@ -48,44 +42,17 @@ export default function Layout({ children, title, description, path, image = '/o
                 <link rel="canonical" href={`${site.url}${canonical}`} />
             </Head>
 
-            <header className="site-head">
-                <div className="shell head-inner">
-                    <Link href="/" className="brand" aria-label="Joyce Hayon Kim — home">
-                        <span>Joyce Hayon Kim</span>
-                        <span className="sep">·</span>
-                        <span lang="ko">김하연</span>
-                    </Link>
+            <a className="skip-link" href="#main">
+                <span className="t-en">Skip to content</span>
+                <span className="t-ko" lang="ko">
+                    본문으로
+                </span>
+            </a>
 
-                    <nav className="nav" aria-label="Main">
-                        {nav.map((item) => (
-                            <a
-                                key={item.href}
-                                href={item.href}
-                                data-active={isCurrent(item.href) ? 'true' : undefined}
-                            >
-                                <B v={item.label} />
-                            </a>
-                        ))}
-                    </nav>
+            <DynamicIsland />
+            <IslandSpacer />
 
-                    <div className="head-actions">
-                        <LangSwitch />
-                        <a
-                            className="head-li"
-                            href={site.linkedin}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            LinkedIn
-                        </a>
-                        <a className="head-contact" href="#contact">
-                            <B v={{ en: 'Contact', ko: '연락' }} />
-                        </a>
-                    </div>
-                </div>
-            </header>
-
-            <main>{children}</main>
+            <main id="main">{children}</main>
 
             <footer className="site-foot" id="contact">
                 <div className="shell">
@@ -95,7 +62,10 @@ export default function Layout({ children, title, description, path, image = '/o
                     <div className="foot-top">
                         <div>
                             <p className="foot-name">
-                                Joyce Hayon Kim <span lang="ko" style={{ fontWeight: 400 }}>김하연</span>
+                                Joyce Hayon Kim{' '}
+                                <span lang="ko" style={{ fontWeight: 400 }}>
+                                    김하연
+                                </span>
                             </p>
                             <p className="foot-place">
                                 <B v={site.place} /> · <B v={site.role} />
