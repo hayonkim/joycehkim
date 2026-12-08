@@ -87,7 +87,7 @@ export default function TheDance() {
             </CaseSection>
 
             <section className="paper" style={{ marginTop: 0 }}>
-                <div style={{ padding: 'clamp(36px, 5vw, 64px) 0' }}>
+                <div style={{ padding: 'clamp(36px, 5vw, 64px) clamp(22px, 3vw, 44px)' }}>
                     <div className="rule-label">
                         <span className="mono">The log — what every record holds</span>
                         <span className="mono">아카이브 로그</span>
