@@ -308,7 +308,7 @@ div[id='contact'] {
     font-size: clamp(15px, 1.5vw, 19px);
     color: var(--paper);
     letter-spacing: -0.01em;
-    max-width: 30ch;
+    max-width: 42ch;
 }
 
 .hero-role .ko-block {
@@ -791,9 +791,36 @@ div[id='contact'] {
 .case-section {
     display: grid;
     grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
-    gap: clamp(20px, 4vw, 72px);
+    column-gap: clamp(20px, 4vw, 72px);
+    row-gap: 16px;
+    align-items: start;
     padding-block: clamp(40px, 5vw, 76px);
     border-top: 1px solid var(--line);
+}
+
+.case-section > h2 {
+    grid-column: 1 / 2;
+}
+
+.case-section .body {
+    display: contents;
+}
+
+.case-section .body > p,
+.case-section .body > blockquote,
+.case-section .body > .steps,
+.case-section .body > .note,
+.case-section .body > dl,
+.case-section .body > .audio-row {
+    grid-column: 2 / 3;
+}
+
+.case-section .body > figure,
+.case-section .body > .gallery,
+.case-section .body > .media-block,
+.case-section .body > .vertical-media {
+    grid-column: 1 / -1;
+    margin-top: 10px;
 }
 
 .case-section h2 {
@@ -928,7 +955,7 @@ div[id='contact'] {
 .ai-tag {
     position: absolute;
     right: 10px;
-    bottom: 34px;
+    top: 10px;
     font-family: var(--mono);
     font-size: 8.5px;
     letter-spacing: 0.14em;
@@ -941,7 +968,7 @@ div[id='contact'] {
 }
 
 figure.plain .ai-tag {
-    bottom: 10px;
+    top: 10px;
 }
 
 /* media blocks */
@@ -1265,6 +1292,19 @@ figure.plain .ai-tag {
     .contact-grid,
     .case-section {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .case-section .body > p,
+    .case-section .body > blockquote,
+    .case-section .body > .steps,
+    .case-section .body > .note,
+    .case-section .body > dl,
+    .case-section .body > .audio-row,
+    .case-section .body > figure,
+    .case-section .body > .gallery,
+    .case-section .body > .media-block,
+    .case-section .body > .vertical-media {
+        grid-column: 1 / -1;
     }
 
     .hero-portrait {

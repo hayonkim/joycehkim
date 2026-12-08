@@ -41,8 +41,8 @@ export const projects: ProjectCard[] = [
         ko: '다큐멘터리 단편 — 기획 · 제작 · 촬영 · 녹음 (기여도 65%)',
         tags: ['Documentary', 'Archive', 'Production'],
         desc: "The Greenwich Village church that kept the sacred and the secular in the same room — told through its archivist, found footage and our own camera.",
-        cover: '/images/judson/poster.webp',
-        coverAlt: 'Title card of the documentary: a stained-glass rose window lit violet, with the film title',
+        cover: '/images/judson/broll.webp',
+        coverAlt: 'The brick facade of Judson Memorial Church on Washington Square South, with a pride banner in a ground-floor window',
         year: '2025',
     },
     {
