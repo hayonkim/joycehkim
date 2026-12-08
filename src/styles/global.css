@@ -212,6 +212,18 @@ html[data-lang='ko'] .alt-line .t-ko {
 
 /* ------------------------------------------------------ dynamic island */
 
+/* the page fades into paper under the pill, so scrolling text never collides with it */
+.island-veil {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 85;
+    height: 86px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, var(--paper) 44%, rgba(242, 241, 236, 0));
+}
+
 .island-dock {
     position: fixed;
     top: 14px;

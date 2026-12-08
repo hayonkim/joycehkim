@@ -76,7 +76,9 @@ export default function DynamicIsland() {
     }, [pathname]);
 
     return (
-        <div className="island-dock">
+        <>
+            <div className="island-veil" aria-hidden="true" />
+            <div className="island-dock">
             <motion.div
                 ref={shellRef}
                 className="island"
@@ -192,6 +194,7 @@ export default function DynamicIsland() {
                 </AnimatePresence>
             </motion.div>
         </div>
+        </>
     );
 }
 
