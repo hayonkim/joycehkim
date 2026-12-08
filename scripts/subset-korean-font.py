@@ -50,6 +50,11 @@ def collect_characters() -> str:
         sys.exit(f"no prerendered html in {PAGES} — run `npm run build` first.")
     for page in pages:
         chars.update(page.read_text(encoding="utf-8"))
+    # strings that only render after an interaction (the island panel, the
+    # language switch, aria labels) are not in the prerendered html
+    for source in sorted((ROOT / "src").rglob("*")):
+        if source.suffix in {".ts", ".tsx", ".css"}:
+            chars.update(source.read_text(encoding="utf-8"))
     # keep the set deterministic; drop control characters
     return "".join(sorted(c for c in chars if c.isprintable()))
 
