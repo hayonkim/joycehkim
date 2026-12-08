@@ -23,7 +23,7 @@ export const hero = {
     kicker: bi('Content Creator · Video · Social Media', '콘텐츠 크리에이터 · 영상 · 소셜미디어'),
     statement: [
         bi(
-            'I make content that brings the story behind the stage out in front of people.',
+            'I make content that brings the story from backstage out in front of an audience.',
             '무대 뒤의 이야기를 사람들 앞으로 꺼내는 콘텐츠를 만듭니다.'
         ),
         bi(
@@ -135,8 +135,8 @@ export const projects: Project[] = [
                 label: bi('Why', '왜'),
                 lines: [
                     bi(
-                        'Because nostalgia, for people who have moved between countries, is not private longing. It is a shared, spatial thing — migration, inheritance, and the footage a culture keeps of itself.',
-                        '이주해 본 사람에게 노스탤지어는 개인의 그리움이 아닙니다. 문화유산과 옮겨 다닌 기억, 그리고 한 사회가 스스로에 대해 남겨 둔 영상입니다.'
+                        'I did not want nostalgia to stay private longing. It is a feeling anyone who has moved between countries carries, and it is still there in the old footage each culture keeps of itself.',
+                        '노스탤지어를 개인의 그리움으로만 보고 싶지 않았습니다. 이주해 본 사람이라면 아는 감각이고, 그 감각은 각 문화권이 오래 남겨 둔 영상 안에 있습니다.'
                     ),
                     bi(
                         'We wanted the audience inside the image, not standing in front of it.',
@@ -149,7 +149,7 @@ export const projects: Project[] = [
                 lines: [
                     bi(
                         'In Max/MSP I mapped live movement and voice to the projected footage, so the archive followed the performers instead of running beside them.',
-                        'Max/MSP에서 공연자의 움직임과 목소리를 투사 영상에 연결했습니다. 아카이브가 옆에서 따로 흐르지 않고 공연을 따라 움직이게요.'
+                        'Max/MSP에서 공연자의 움직임과 목소리를 투사 영상에 연결했습니다. 아카이브가 옆에서 따로 흐르지 않고 공연을 따라 움직이게 했습니다.'
                     ),
                     bi(
                         'I learned Max/MSP for this piece, sitting with a Stony Brook professor until the patch did what the room needed.',
