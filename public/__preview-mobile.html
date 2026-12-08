@@ -5,6 +5,12 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="robots" content="noindex, nofollow" />
         <title>mobile preview (temporary)</title>
+        <script>
+            // same origin as the pages in the frames: force Korean for the preview
+            try {
+                if (!/[?&]en\b/.test(location.search)) localStorage.setItem('jhkim-lang', 'ko');
+            } catch (e) {}
+        </script>
         <style>
             html,
             body {
@@ -49,9 +55,23 @@
                 <iframe src="/work/walking-into-nostalgia/" title="case mobile"></iframe>
             </figure>
             <figure>
+                <figcaption>case blocks — 390</figcaption>
+                <iframe src="/work/love-factory/" title="case blocks mobile"></iframe>
+            </figure>
+            <figure>
                 <figcaption>experience — 390</figcaption>
                 <iframe src="/experience/" title="experience mobile"></iframe>
             </figure>
         </div>
+        <script>
+            var y = Number(new URLSearchParams(location.search).get('y') || 0);
+            document.querySelectorAll('iframe').forEach(function (f) {
+                f.addEventListener('load', function () {
+                    try {
+                        f.contentWindow.scrollTo(0, y);
+                    } catch (e) {}
+                });
+            });
+        </script>
     </body>
 </html>
